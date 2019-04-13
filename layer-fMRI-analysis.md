@@ -1,0 +1,29 @@
+# 1. expand the cortical surfaces between white/gray matter boundary and pial surface boundary
+
+run the following script
+```
+mris_expand -thickness rh.white 0.1 rh.gray01
+mris_expand -thickness rh.white 0.2 rh.gray02
+mris_expand -thickness rh.white 0.3 rh.gray03
+mris_expand -thickness rh.white 0.4 rh.gray04
+mris_expand -thickness rh.white 0.5 rh.gray05
+mris_expand -thickness rh.white 0.6 rh.gray06
+mris_expand -thickness rh.white 0.7 rh.gray07
+mris_expand -thickness rh.white 0.8 rh.gray08
+mris_expand -thickness rh.white 0.9 rh.gray09
+```
+
+# 2. paint the fMRI data onto individual surface of a specific depth
+```
+mri_vol2surf --src TonotopicMap.nii  --srcreg register.dat --hemi rh --surf white --out TonotopicMap-rh-white.w --out_type paint
+mri_vol2surf --src TonotopicMap.nii  --srcreg register.dat --hemi rh --surf gray01 --out TonotopicMap-rh-gray01.w --out_type paint
+mri_vol2surf --src TonotopicMap.nii  --srcreg register.dat --hemi rh --surf gray02 --out TonotopicMap-rh-gray02.w --out_type paint
+mri_vol2surf --src TonotopicMap.nii  --srcreg register.dat --hemi rh --surf gray03 --out TonotopicMap-rh-gray03.w --out_type paint
+mri_vol2surf --src TonotopicMap.nii  --srcreg register.dat --hemi rh --surf gray04 --out TonotopicMap-rh-gray04.w --out_type paint
+mri_vol2surf --src TonotopicMap.nii  --srcreg register.dat --hemi rh --surf gray05 --out TonotopicMap-rh-gray05.w --out_type paint
+mri_vol2surf --src TonotopicMap.nii  --srcreg register.dat --hemi rh --surf gray06 --out TonotopicMap-rh-gray06.w --out_type paint
+mri_vol2surf --src TonotopicMap.nii  --srcreg register.dat --hemi rh --surf gray07 --out TonotopicMap-rh-gray07.w --out_type paint
+mri_vol2surf --src TonotopicMap.nii  --srcreg register.dat --hemi rh --surf gray08 --out TonotopicMap-rh-gray08.w --out_type paint
+mri_vol2surf --src TonotopicMap.nii  --srcreg register.dat --hemi rh --surf gray09 --out TonotopicMap-rh-gray09.w --out_type paint
+mri_vol2surf --src TonotopicMap.nii  --srcreg register.dat --hemi rh --surf pial --out TonotopicMap-rh-pial.w --out_type paint
+```
