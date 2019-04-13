@@ -1,4 +1,4 @@
-# 1. expand the cortical surfaces between white/gray matter boundary and pial surface boundary
+## 1. expand the cortical surfaces between white/gray matter boundary and pial surface boundary
 
 run the following script
 ```
@@ -13,7 +13,7 @@ mris_expand -thickness rh.white 0.8 rh.gray08
 mris_expand -thickness rh.white 0.9 rh.gray09
 ```
 
-# 2. paint the fMRI data onto individual surface of a specific depth
+## 2. paint the fMRI data onto individual surface of a specific depth
 ```
 mri_vol2surf --src TonotopicMap.nii  --srcreg register.dat --hemi rh --surf white --out TonotopicMap-rh-white.w --out_type paint
 mri_vol2surf --src TonotopicMap.nii  --srcreg register.dat --hemi rh --surf gray01 --out TonotopicMap-rh-gray01.w --out_type paint
