@@ -13,9 +13,9 @@ mris_expand -thickness rh.white 0.8 rh.gray08
 mris_expand -thickness rh.white 0.9 rh.gray09
 ```
 ## 2. register between EPI data and individual's anatomical MRI
-Use "bb_register" in FreeSurfer to register between EPI and anatomical MRI.
+Use "bbregister" in FreeSurfer to register between EPI and anatomical MRI.
 
-Here the example script uses fMRI volume "ruras039_MURun1.nii" and registers it to the brain surface of subject "s039".
+Here the example script uses fMRI volume "ruras039_MURun1.nii" and registers it to the brain surface of subject "s039". 
 
 ```
 bbregister --frame 1 --s s025 --mov rura180722_PtTseng_MURun1.nii --rh-only --init-reg bb_register_init.dat --reg bb_register_01.dat --bold
@@ -25,7 +25,7 @@ bbregister --frame 1 --s s025 --mov rura180722_PtTseng_MURun1.nii --rh-only --in
 
 **NOTE** EPI data should be pre-processed (off-resonance corrected; motion-corrected; slice-timing corrected; spatially smoothed).
 
-The initialized registration "bb_register_ini.dat" is like this:
+The initialized registration is the key! Here we use "bb_register_ini.dat", which is like this:
 
 ```
 s025
@@ -38,7 +38,7 @@ s025
 0 0 0 1
 round
 ```
-This initial registration is strongly recommended to be updated by using the following
+This initial registration is strongly recommended to be updated by using the following script with tkregister2.
 
 ```
 tkregister2 --mov rura180722_PtTseng_MURun1_frame001.nii --reg bb_register_init.dat --surf
