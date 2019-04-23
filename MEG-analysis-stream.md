@@ -1,14 +1,16 @@
 ## 1. Create evoked field
 
 ## 2. Create boundary element models and source spaces
-Use MNE
+The inner-skull, outer-skull, and outer-skin surfaces are created by the watershed algorithm by MNE using FreeSurfer. However, they may be too dedicate for forward model computation. This means that the calculation will take a long time. To save time, here are commands to create surfaces of coarser resolution. We attempt to reduce the number of vertices in the surface triangulation to 10% of the original surface.
+
 ```
 #perpare surfaces; decimate the resolution
 mris_decimate -d 0.1 inner_skull.surf inner_skull_d10.surf
 mris_decimate -d 0.1 outer_skull.surf outer_skull_d10.surf
 mris_decimate -d 0.1 outer_skin.surf outer_skin_d10.surf
 ```
-Use following commands to create a forward model.
+## 3. Generate the forward model.
+This is done by the [OpenMEEG](https://openmeeg.github.io/) software. Use following commands to create a forward model.
 
 ```
 #OPENMEEG routines
