@@ -21,4 +21,12 @@ om_assemble -ds2mm 041019_d10-rh.dip 041019_d10.squids 041019_d10-rh.ds2mm
 om_minverser 041019_d10.hm 041019_d10.hm_inv
 om_gain -MEG 041019_d10.hm_inv 041019_d10-lh.dsm 041019_d10.h2mm 041019_d10-lh.ds2mm 041019_d10-lh.gain
 om_gain -MEG 041019_d10.hm_inv 041019_d10-rh.dsm 041019_d10.h2mm 041019_d10-rh.ds2mm 041019_d10-rh.gain
+
+```
+
+## 3. Make forward model files by creating soft links
+While OpenMEEG generates forward model files in Matlab format, Matlab cannot read those files directly, presumably due to file name setting. We address this issue by creating soft links.
+```
+!ln -s 041019_d10-lh.gain lh_gain.mat
+!ln -s 041019_d10-rh.gain rh_gain.mat
 ```
