@@ -65,3 +65,7 @@ Successful preparation gives you a Matlab data files (e.g., seeg_fwd_050719.mat)
 
 Successful execution generates two STC files, each of which describes the significance of current dipole strength over time for left and right hemispheres, for each condition.
 
+## 6. Examine minimum-norm estimates
+[[This script file](https://github.com/fahsuanlin/labmanual/blob/master/scripts/make_mne_050719.m)] helps you examine the distribution and time courses of the significance of the estimated current over the cortex.
+
+[[https://github.com/fahsuanlin/labmanual/blob/master/images/seeg_mne_spacetime.png]]
