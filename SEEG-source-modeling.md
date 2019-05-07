@@ -17,20 +17,34 @@ erp_all is an object cell, each one of which contains the evoked response of one
 - file_xfm: a registration file to transform **post-surgery T1 ** to **pre-surgery T1** (e.g., /Users/fhlin_admin/workspace/seeg/subjects/s031_post/tmp/register.dat').
 - file_MRI_post: the "orig.mgz" file for **post-surgery** MRI (e.g., /Users/fhlin_admin/workspace/seeg/subjects/s031_post/mri/orig.mgz).
 
+An image showing inner skull, outer skull, and outer skill geometries, as well as source points (in red) and SEEG electrode contacts (in blue) will be shown.
+
+[[https://github.com/fahsuanlin/labmanual/blob/master/images/seeg_bem_050719.png]]
+
+Generated files are:
+- s031_d10-{lh, rh}.dip: the dipole current source (3 orthogonal directions at each location)
+- s031_d10.seeg: locations of SEEG contacts
+- scalp.tri, skull.tri, cortex.tri: description on the geometry for skull and scalp boundaries.
+- s031_d10_bem.cond: the conductivity of materials between boundaries
+- s031_d10_bem.geom: a wrapper file for boundary geometries.
+
+
+## 3. Generate the forward solution by OpenMEEG 
+
+Use the following commands to generate the forward soluation for left and right hemispheres.
+
 ```
-#OPENMEEG routines
-om_assemble -HeadMat s036_d10_bem.geom s036_d10_bem.cond s036_d10.hm 
+om_assemble -HeadMat s031_d10_bem.geom s031_d10_bem.cond s031_d10.hm 
+om_assemble -DSM s031_d10_bem.geom s031_d10_bem.cond s031_d10-lh.dip s031_d10-lh.dsm brain (565.551 s.)
+om_assemble -DSM s031_d10_bem.geom s031_d10_bem.cond s031_d10-rh.dip s031_d10-rh.dsm brain (592.472 s.)
+om_assemble -h2ipm s031_d10_bem.geom s031_d10_bem.cond s031_d10.seeg  s031_d10.h2ipm
+om_assemble -ds2ipm s031_d10_bem.geom s031_d10_bem.cond s031_d10-lh.dip s031_d10.seeg seeg-lh.ds2ipm
+om_assemble -ds2ipm s031_d10_bem.geom s031_d10_bem.cond s031_d10-rh.dip s031_d10.seeg seeg-rh.ds2ipm
 
-om_assemble -DSM s036_d10_bem.geom s036_d10_bem.cond s036_d10-lh.dip s036_d10-lh.dsm brain (565.551 s.)
-om_assemble -DSM s036_d10_bem.geom s036_d10_bem.cond s036_d10-rh.dip s036_d10-rh.dsm brain (592.472 s.)
+om_minverser s031_d10.hm s031_d10.hm_inv
 
-om_assemble -h2ipm s036_d10_bem.geom s036_d10_bem.cond s036_d10.seeg  s036_d10.h2ipm
-om_assemble -ds2ipm s036_d10_bem.geom s036_d10_bem.cond s036_d10-lh.dip s036_d10.seeg seeg-lh.ds2ipm
-om_assemble -ds2ipm s036_d10_bem.geom s036_d10_bem.cond s036_d10-rh.dip s036_d10.seeg seeg-rh.ds2ipm
+om_gain -InternalPotential s031_d10.hm_inv s031_d10-lh.dsm s031_d10.h2ipm seeg-lh.ds2ipm s031_d10-lh.gain.mat
+om_gain -InternalPotential s031_d10.hm_inv s031_d10-rh.dsm s031_d10.h2ipm seeg-rh.ds2ipm s031_d10-rh.gain.mat
 
-om_minverser s036_d10.hm s036_d10.hm_inv
-
-om_gain -InternalPotential s036_d10.hm_inv s036_d10-lh.dsm s036_d10.h2ipm seeg-lh.ds2ipm s036_d10-lh.gain.mat
-om_gain -InternalPotential s036_d10.hm_inv s036_d10-rh.dsm s036_d10.h2ipm seeg-rh.ds2ipm s036_d10-rh.gain.mat
 ```
 
