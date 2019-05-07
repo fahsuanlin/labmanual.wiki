@@ -60,7 +60,7 @@ Successful preparation gives you a Matlab data files (e.g., seeg_fwd_050719.mat)
 
 ## 5. Estimate sources by minimum-norm estimates
 [[This script file](https://github.com/fahsuanlin/labmanual/blob/master/scripts/make_mne_050719.m)] calculates the minimum-norm estimates of the SEEG data. It needs the following:
-- file_fwd: the prepared forward solution Matlab data file (see step 4).
+- file_fwd: the prepared forward solution Matlab data file (see step 4). We need this one to get the name of SEEG contacts in the calculated forward solutions.
 - file_erf: the evoked response file (see step 1).
 
 Successful execution generates two STC files, each of which describes the significance of current dipole strength over time for left and right hemispheres, for each condition.
