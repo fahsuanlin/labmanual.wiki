@@ -47,4 +47,5 @@ om_gain -InternalPotential s031_d10.hm_inv s031_d10-lh.dsm s031_d10.h2ipm seeg-l
 om_gain -InternalPotential s031_d10.hm_inv s031_d10-rh.dsm s031_d10.h2ipm seeg-rh.ds2ipm s031_d10-rh.gain.mat
 
 ```
+Succcessful calculation gives you two Matlab data files for the forward solution with the source space in left (s031_d10-lh.gain.mat) and right (s031_d10-rh.gain.mat) hemispheres. 
 
