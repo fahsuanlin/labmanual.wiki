@@ -1,4 +1,7 @@
 ## Use OpenMEEG to calculate the forward operator
+## 1. get evoked responses
+
+[[script file](https://github.com/fahsuanlin/labmanual/blob/master/scripts/calculate_seeg_erp_050719.m)]
 
 ```
 #OPENMEEG routines
