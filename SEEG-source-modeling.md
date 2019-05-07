@@ -13,9 +13,9 @@ erp_all is an object cell, each one of which contains the evoked response of one
 
 ## 2. Prepare files for forward solution calculation 
 [[This script file](https://github.com/fahsuanlin/labmanual/blob/master/scripts/make_bem_d10_050619.m)] prepares files needed for forward calculation using OpenMEEG. It uses the files from FreeSurfer/MNE to generate source space description and geometries for inner skull, outer skull, and outer skin. Three files are needed to get the locations of electrode contacts in **pre-surgery MRI**.
-- file_seeg_contact_postMR: the Matlab data file describing location of electrodes in the **post-surgery MRI**.
-- file_xfm: a registration file to transform **post-surgery T1 ** to **pre-surgery T1**.
-- file_MRI_post: the "orig.mgz" file for **post-surgery** MRI.
+- file_seeg_contact_postMR: the Matlab data file describing location of electrodes in the **post-surgery MRI** (e.g., electrode_040119_085342.mat).
+- file_xfm: a registration file to transform **post-surgery T1 ** to **pre-surgery T1** (e.g., /Users/fhlin_admin/workspace/seeg/subjects/s031_post/tmp/register.dat').
+- file_MRI_post: the "orig.mgz" file for **post-surgery** MRI (e.g., /Users/fhlin_admin/workspace/seeg/subjects/s031_post/mri/orig.mgz).
 
 ```
 #OPENMEEG routines
