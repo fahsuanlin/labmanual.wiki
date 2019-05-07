@@ -1,7 +1,15 @@
 ## Use OpenMEEG to calculate the forward operator
-## 1. get evoked responses
+## 1. Calculate evoked responses
 
-[[script file](https://github.com/fahsuanlin/labmanual/blob/master/scripts/calculate_seeg_erp_050719.m)]
+[[This script file](https://github.com/fahsuanlin/labmanual/blob/master/scripts/calculate_seeg_erp_050719.m)] calculate the evoked responses. It reads two auxiliary files:[["../epochs/seeg_channels.txt"](https://github.com/fahsuanlin/labmanual/blob/master/scripts/seeg_channels.txt)]  for channel names and [["../epochs/seeg_epoch_timepoints.txt"](https://github.com/fahsuanlin/labmanual/blob/master/scripts/seeg_epoch_timepoints.txt)] for time points. 
+
+Two variables, 'erp_all' and 'C', are saved in the output file "erf_050719.mat". 
+
+erp_all is an object cell, each one of which contains the evoked response of one condition. It has the following fields:
+- erf: _c_ x _t_ matrix with _c_ contacts and _t_ time points
+- name: a string cell of _c_ contact names
+- trig_str: a string of condition
+- timeVec: a vector of length _t_ describing the time stamps
 
 ```
 #OPENMEEG routines
