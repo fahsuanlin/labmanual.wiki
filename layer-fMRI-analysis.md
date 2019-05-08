@@ -52,7 +52,7 @@ tkregisterfv --mov rura180722_PtTseng_MURun1_frame001.nii --reg bb_register_init
 
 ```
 
-## 3. Paint the fMRI data onto individual surface of a specific depth
+## 3. Paint the fMRI data onto a surface of a specific depth
 ```
 > mri_vol2surf --src TonotopicMap.nii  --srcreg register.dat --hemi rh --surf white --out TonotopicMap-rh-white.w --out_type paint
 > mri_vol2surf --src TonotopicMap.nii  --srcreg register.dat --hemi rh --surf gray01 --out TonotopicMap-rh-gray01.w --out_type paint
