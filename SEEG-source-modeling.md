@@ -27,6 +27,14 @@ Then create links to surface files created by the watershed algorithm.
 > ln -s watershed/s033_outer_skull_surface outer_skull.surf
 > ln -s watershed/s033_outer_skin_surface outer_skin.surf
 ```
+Then, we *decimate* the surfaces into lower resolution in order to save subsequent computational time.
+
+```
+mris_decimate -d 0.1 inner_skull.surf inner_skull_d10.surf
+mris_decimate -d 0.1 outer_skull.surf outer_skull_d10.surf
+mris_decimate -d 0.1 outer_skin.surf outer_skin_d10.surf
+```
+
 ## 3. Prepare files for forward solution calculation 
 [[This script file](https://github.com/fahsuanlin/labmanual/blob/master/scripts/make_bem_d10_050619.m)] prepares files needed for forward calculation using OpenMEEG. It uses the files from FreeSurfer/MNE to generate source space description and geometries for inner skull, outer skull, and outer skin. Three files are needed to get the locations of electrode contacts in **pre-surgery MRI**.
 - file_seeg_contact_postMR: the Matlab data file describing location of electrodes in the **post-surgery MRI** (e.g., electrode_040119_085342.mat).
