@@ -9,7 +9,26 @@ You can click each sub-plot to enable a separate and enlarged plot of the select
 
 [[https://github.com/fahsuanlin/labmanual/blob/master/images/sinica_meg_041019_erf_2D_annot.png]]
 
-## 3. Co-register between MRI and MEG sensors 
+## 3. Prepare brain/head geometries
+These are done with FreeSurfer and MNE. Remember to source the necessary FreeSurfer environment setup and set the environment variable $SUBJECTS_DIR accordingly first.
+
+```
+> mne_setup_mri --subject 041019
+> mne_setup_source_space --subject 041019 --spacing 5
+> mne_watershed_bem --subject 041019
+
+```
+Then create links to surface files created by the watershed algorithm.
+
+```
+> cd $SUBJECTS_DIR/041019/bem
+> ln -s watershed/041019_inner_skull_surface inner_skull.surf
+> ln -s watershed/041019_outer_skull_surface outer_skull.surf
+> ln -s watershed/041019_outer_skin_surface outer_skin.surf
+```
+
+
+## 4. Co-register between MRI and MEG sensors 
 [[This script file](https://github.com/fahsuanlin/labmanual/blob/master/scripts/meg_mri_coregister_042319.m)] co-registers the location between a head and MEG sensors. It gets the head shape from the outer-skin surface, calculated by the watershed algorithm using mne_watershed_bem in FreeSurfer/MNE. MEG sensor locations described in the file specified by the variable "data_KIT" (```../MEG_data/EXP_1.con``` in this example) will be shown accordingly. The HPI information (```../digitizers/190410-1.mrk``` in this example) is also included. It creates a head model data file (```meg_fwd_prep_042319.mat``` in this example) first.
 
 **NOTE** MEG sensor locations from ".con" and HPI locations in ".mrk" are both in the same MEG coordinate system.
@@ -29,36 +48,11 @@ With a prepared head model, [[This script file](https://github.com/fahsuanlin/la
 
 [[https://github.com/fahsuanlin/labmanual/blob/master/images/sinica_meg_041019_erf_topo_annot.png]]
 
-## 4. Prepare brain/head geometries
-These are done with FreeSurfer and MNE. Remember to source the necessary FreeSurfer environment setup and set the environment variable $SUBJECTS_DIR accordingly first.
 
-```
-> mne_setup_mri --subject 041019
-> mne_setup_source_space --subject 041019 --spacing 5
-> mne_watershed_bem --subject 041019
-
-```
-Then create links to surface files created by the watershed algorithm.
-
-```
-> cd $SUBJECTS_DIR/041019/bem
-> ln -s watershed/041019_inner_skull_surface inner_skull.surf
-> ln -s watershed/041019_outer_skull_surface outer_skull.surf
-> ln -s watershed/041019_outer_skin_surface outer_skin.surf
-```
+## 5. Reduce the resolution of skull and scalp surfaces for efficient forward model calculation
 Then, we *decimate* the surfaces into lower resolution in order to save subsequent computational time.
 
 ```
-mris_decimate -d 0.1 inner_skull.surf inner_skull_d10.surf
-mris_decimate -d 0.1 outer_skull.surf outer_skull_d10.surf
-mris_decimate -d 0.1 outer_skin.surf outer_skin_d10.surf
-```
-
-## 5. Create boundary element models and source spaces
-The inner-skull, outer-skull, and outer-skin surfaces are created by the watershed algorithm by MNE using FreeSurfer. However, they may be too dedicate for forward model computation. This means that the calculation will take a long time. To save time, here are commands to create surfaces of coarser resolution. We attempt to reduce the number of vertices in the surface triangulation to 10% of the original surface.
-
-```
-#perpare surfaces; decimate the resolution
 > mris_decimate -d 0.1 inner_skull.surf inner_skull_d10.surf
 > mris_decimate -d 0.1 outer_skull.surf outer_skull_d10.surf
 > mris_decimate -d 0.1 outer_skin.surf outer_skin_d10.surf
