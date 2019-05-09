@@ -93,3 +93,6 @@ Successful execution generates two STC files, each of which describes the signif
 [[This script file](https://github.com/fahsuanlin/labmanual/blob/master/scripts/show_mne_050719.m)] helps you examine the distribution and time courses of the significance of the estimated current over the cortex.
 
 [[https://github.com/fahsuanlin/labmanual/blob/master/images/seeg_mne_spacetime.png]]
+
+## 7. Morph between subjects 
+[[This script file](https://github.com/fahsuanlin/labmanual/blob/master/scripts/morph_mne_050719.m)] morphs the STC files from a source subject (e.g., s031) to a target subject (e.g., fsaverage). This allows you to do group-averaging or other 2nd-level analysis.
