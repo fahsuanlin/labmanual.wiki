@@ -42,9 +42,9 @@ The inner-skull, outer-skull, and outer-skin surfaces are created by the watersh
 ## 5. Prepare files for forward solution calculation 
 [[This script file](https://github.com/fahsuanlin/labmanual/blob/master/scripts/make_bem_d10_042319.m)] prepares files needed for forward calculation using OpenMEEG. It uses the files from FreeSurfer/MNE to generate source space description and geometries for inner skull, outer skull, and outer skin. MEG sensor locations are described in the file ```meg_fwd_prep_042319.mat``` as the variable "file_meg_mat".
 
-An image showing inner skull, outer skull, and outer skill geometries, as well as source points (in red) and SEEG electrode contacts (in blue) will be shown.
+An image showing inner skull, outer skull, and outer skill geometries, as well as source points (in red) and MEG sensor locations (in blue) will be shown. Note that each MEG sensor location has *two* dots, because this is a system of 157 gradiometers, each of which has two magnetometer 5-mm apart. One blue dot represents on magnetometer.
 
-[[https://github.com/fahsuanlin/labmanual/blob/master/images/seeg_bem_050719.png]]
+[[https://github.com/fahsuanlin/labmanual/blob/master/images/meg_forward_prep.png]]
 
 Generated files are:
 - 041019_d10-{lh, rh}.dip: the dipole current source (3 orthogonal directions at each location)
