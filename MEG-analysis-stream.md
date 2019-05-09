@@ -1,3 +1,8 @@
+**NOTE:** These are data processing scripts for the MEG system, a Yokogawa system with 157 gradiometers, at Academia Sinica. The data were collected on April 10 2019 using an auditory odd-ball paradigm on a healthy subject. The working directory is ```/Users/fhlin_admin/workspace/sinica_meg/041019/analysis```.
+
+**NOTE:** The subject was not measured in the optimal location: the vertex of head was away from the MEG sensors. Thus, the relative position between a head and MEG sensors were not close to each other. New measurements should correct this issue.
+
+
 ## 1. Create evoked fields
 [[This script file](https://github.com/fahsuanlin/labmanual/blob/master/scripts/make_erf_041019.m)] calculates the evoked responses. It reads for ".con" files. The trigger lines were set to 193 and 194. The MEG channels are between rows 1 and 157.
 
