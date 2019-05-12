@@ -72,7 +72,7 @@ An image showing inner skull, outer skull, and outer skill geometries, as well a
 
 Generated files are:
 - 041019_d10-{lh, rh}.dip: the dipole current source (3 orthogonal directions at each location)
-- 041019_d10.squids: locations and orientation of MEG senesors
+- 041019_d10.squids: locations and orientation of MEG sensors
 - scalp.tri, skull.tri, cortex.tri: description on the geometry for skull and scalp boundaries.
 - 041019_d10_bem.cond: the conductivity of materials between boundaries
 - 041019_d10_bem.geom: a wrapper file for boundary geometries.
