@@ -47,7 +47,7 @@ Upon completing the registration, remember to export the relative positions of E
 [[https://github.com/fahsuanlin/labmanual/blob/master/images/eeg_mri_register_after.png]]
 
 ### Examine evoked fields on a head model 
-With a prepared head model, [[This script file](https://github.com/fahsuanlin/labmanual/blob/master/scripts/show_erf_topo.m)] shows the evoked response (from "erf_041019.mat" with the first trigger) at all MEG channels over a head. It calls ```etc_render_topo.m```. It needs the file (```meg_fwd_prep_032819.mat```) for the description of head model, MEG channel names, and MEG channel location.
+With a prepared head model, [[This script file](https://github.com/fahsuanlin/labmanual/blob/master/scripts/show_erp_scalp.m)] shows the evoked response (from "erf_041019.mat" with the first trigger) at all MEG channels over a head. It calls ```etc_render_topo.m```. It needs the file (```eeg_fwd_prep_032819.mat```) for the description of head model, MEG channel names, and MEG channel location.
 
 [[https://github.com/fahsuanlin/labmanual/blob/master/images/sinica_meg_041019_erf_topo_annot.png]]
 
