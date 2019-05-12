@@ -109,4 +109,4 @@ Successful execution generates two STC files, each of which describes the signif
 ## 10. Examine minimum-norm estimates
 [[This script file](https://github.com/fahsuanlin/labmanual/blob/master/scripts/show_eeg_mne_042319.m)] helps you examine the distribution and time courses of the significance of the estimated current over the cortex.
 
-[[https://github.com/fahsuanlin/labmanual/blob/master/images/meg_mne_042319.png]]
+[[https://github.com/fahsuanlin/labmanual/blob/master/images/eeg_mne_042319.png]]
