@@ -2,15 +2,15 @@
 
 
 ## 1. Create evoked fields
-[[This script file](https://github.com/fahsuanlin/labmanual/blob/master/scripts/make_erf_041019.m)] calculates the evoked responses. It reads for ".con" files. The trigger lines were set to 193 and 194. The MEG channels are between rows 1 and 157.
+[[This script file](https://github.com/fahsuanlin/labmanual/blob/master/scripts/read_erp_041019.m)] calculates the evoked potentials. It reads for files associated with the "aep_1" experiment (```../EEG_data/aep_1.vhdr```, ```../EEG_data/aep_1.vmrk```, and ```../EEG_data/aep_1.eeg```). ERP associated with three triggers coded with 112, 116, and 120 were read. The EEG channels are between rows 1 and 32.
 
 ## 2. Examine evoked fields
 ### Examine evoked fields on a 2D plot 
-[[This script file](https://github.com/fahsuanlin/labmanual/blob/master/scripts/show_erf.m)] shows the evoked response (from "erf_041019.mat" with the first trigger) at all MEG channels over a 2D plane. It calls ```etc_plotEF_kit.m```. It needs one ".con" data file to get the label for each MEG channel.
+[[This script file](https://github.com/fahsuanlin/labmanual/blob/master/scripts/show_erp.m)] shows the evoked potentials (from "erp_avg_outside.mat" with the third "120" trigger) at all EEG channels over a 2D plane. It calls ```etc_plotEF_kit.m```. It needs ```eeg_fwd_prep_042319.mat``` to get the positions for each EEG sensor.
 
 You can click each sub-plot to enable a separate and enlarged plot of the selected channel.
 
-[[https://github.com/fahsuanlin/labmanual/blob/master/images/sinica_meg_041019_erf_2D_annot.png]]
+[[https://github.com/fahsuanlin/labmanual/blob/master/images/sinica_meg_041019_erp_2D_annot.png]]
 
 ## 3. Prepare brain/head geometries
 These are done with FreeSurfer and MNE. Remember to source the necessary FreeSurfer environment setup and set the environment variable $SUBJECTS_DIR accordingly first.
@@ -31,20 +31,20 @@ Then create links to surface files created by the watershed algorithm.
 ```
 
 
-## 4. Co-register between MRI and MEG sensors 
-[[This script file](https://github.com/fahsuanlin/labmanual/blob/master/scripts/meg_mri_coregister_042319.m)] co-registers the location between a head and MEG sensors. It gets the head shape from the outer-skin surface, calculated by the watershed algorithm using mne_watershed_bem in FreeSurfer/MNE. MEG sensor locations described in the file specified by the variable "data_KIT" (```../MEG_data/EXP_1.con``` in this example) will be shown accordingly. The HPI information (```../digitizers/190410-1.mrk``` in this example) is also included. It creates a head model data file (```meg_fwd_prep_042319.mat``` in this example) first.
+## 4. Co-register between MRI and EEG sensors 
+[[This script file](https://github.com/fahsuanlin/labmanual/blob/master/scripts/eeg_mri_coregister_042319.m)] co-registers the location between a head and EEG sensors. It gets the head shape from the outer-skin surface, calculated by the watershed algorithm using mne_watershed_bem in FreeSurfer/MNE. EEG sensor locations described in the files, where "file_elec_loc"  (```../digitizers/neuroscan/LJY.eps```) and "file_elec_name" (```../digitizers/neuroscan/LJY.ela```) give the EEG sensor locations and names, respectively.
 
-**NOTE** MEG sensor locations from ".con" and HPI locations in ".mrk" are both in the same MEG coordinate system.
+. It creates a head model data file (```eeg_fwd_prep_042319.mat``` in this example) first.
 
 You can click "k" to enable the manual registration GUI to move MEG sensors and HPI coils around the head.
 
-[[https://github.com/fahsuanlin/labmanual/blob/master/images/meg_mri_register_before.png]]
+[[https://github.com/fahsuanlin/labmanual/blob/master/images/eeg_mri_register_before.png]]
 
-Upon completing the registration, remember to export the relative positions of MEG sensors and HPI coils to the data file (```meg_fwd_prep_042319.mat``` in this example) by clicking the "export..." button.
+Upon completing the registration, remember to export the relative positions of EEG sensors to the data file (```eeg_fwd_prep_042319.mat``` in this example) by clicking the "export..." button.
 
-[[This script file](https://github.com/fahsuanlin/labmanual/blob/master/scripts/show_meg_mri_coregister.m)] displays the result of MRI-MEG sensor co-registration.
+[[This script file](https://github.com/fahsuanlin/labmanual/blob/master/scripts/show_eeg_mri_coregister.m)] displays the result of MRI-MEG sensor co-registration.
 
-[[https://github.com/fahsuanlin/labmanual/blob/master/images/meg_mri_register_after.png]]
+[[https://github.com/fahsuanlin/labmanual/blob/master/images/eeg_mri_register_after.png]]
 
 ### Examine evoked fields on a head model 
 With a prepared head model, [[This script file](https://github.com/fahsuanlin/labmanual/blob/master/scripts/show_erf_topo.m)] shows the evoked response (from "erf_041019.mat" with the first trigger) at all MEG channels over a head. It calls ```etc_render_topo.m```. It needs the file (```meg_fwd_prep_032819.mat```) for the description of head model, MEG channel names, and MEG channel location.
