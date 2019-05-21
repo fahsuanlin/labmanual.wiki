@@ -1,1 +1,1 @@
-Welcome to the labmanual wiki!
+Welcome to the wiki of my lab manuals!
