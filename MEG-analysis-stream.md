@@ -104,7 +104,7 @@ Successful calculation gives you two Matlab data files for the forward solution 
 Successful preparation gives you a Matlab data files (e.g., meg_fwd_042319.mat).
 
 ## 9. Estimate sources by minimum-norm estimates
-[[This script file](https://github.com/fahsuanlin/labmanual/blob/master/scripts/make_mne_042319.m)] calculates the minimum-norm estimates of the MEG data. It needs the following:
+[[This script file](https://github.com/fahsuanlin/labmanual/blob/master/scripts/make_meg_mne_041019.m)] calculates the minimum-norm estimates of the MEG data. It needs the following:
 - file_fwd: the prepared forward solution Matlab data file (see step 8).
 - file_erf: the evoked response file (see step 1).
 
