@@ -1,0 +1,99 @@
+**NOTE:** These are data processing scripts based on the SEEG data collected on subject "s036" using an audio-visual stimulation paradigm. The working directory is ```/Users/fhlin_admin/workspace/seeg/s036/analysis```.
+
+## 1. Calculate evoked responses
+
+[[This script file](https://github.com/fahsuanlin/labmanual/blob/master/scripts/calculate_seeg_erp_050719.m)] calculates the evoked responses. It reads two auxiliary files:[["../epochs/seeg_channels.txt"](https://github.com/fahsuanlin/labmanual/blob/master/scripts/seeg_channels.txt)]  for channel names and [["../epochs/seeg_epoch_timepoints.txt"](https://github.com/fahsuanlin/labmanual/blob/master/scripts/seeg_epoch_timepoints.txt)] for time points. 
+
+Two variables, 'erp_all' and 'C', are saved in the output file "erf_050719.mat". 
+
+erp_all is an object cell, each one of which contains the evoked response of one condition. It has the following fields:
+- erf: _c_ x _t_ matrix with _c_ contacts and _t_ time points
+- name: a string cell of _c_ contact names
+- trig_str: a string of condition
+- timeVec: a vector of length _t_ describing the time stamps
+## 2. Prepare brain/head geometries
+These are done with FreeSurfer and MNE. Remember to source the necessary FreeSurfer environment setup and set the environment variable $SUBJECTS_DIR accordingly first.
+
+```
+> mne_setup_mri --subject s031
+> mne_setup_source_space --subject s031 --spacing 5
+> mne_watershed_bem --subject s031
+
+```
+Then create links to surface files created by the watershed algorithm.
+
+```
+> cd $SUBJECTS_DIR/s031/bem
+> ln -s watershed/s033_inner_skull_surface inner_skull.surf
+> ln -s watershed/s033_outer_skull_surface outer_skull.surf
+> ln -s watershed/s033_outer_skin_surface outer_skin.surf
+```
+Then, we *decimate* the surfaces into lower resolution in order to save subsequent computational time.
+
+```
+mris_decimate -d 0.1 inner_skull.surf inner_skull_d10.surf
+mris_decimate -d 0.1 outer_skull.surf outer_skull_d10.surf
+mris_decimate -d 0.1 outer_skin.surf outer_skin_d10.surf
+```
+
+## 3. Prepare files for forward solution calculation 
+[[This script file](https://github.com/fahsuanlin/labmanual/blob/master/scripts/make_bem_d10_050619.m)] prepares files needed for forward calculation using OpenMEEG. It uses the files from FreeSurfer/MNE to generate source space description and geometries for inner skull, outer skull, and outer skin. Three files are needed to get the locations of electrode contacts in **pre-surgery MRI**.
+- file_seeg_contact_postMR: the Matlab data file describing location of electrodes in the **post-surgery MRI** (e.g., electrode_040119_085342.mat).
+- file_xfm: a registration file to transform **post-surgery T1 ** to **pre-surgery T1** (e.g., /Users/fhlin_admin/workspace/seeg/subjects/s031_post/tmp/register.dat').
+- file_MRI_post: the "orig.mgz" file for **post-surgery** MRI (e.g., /Users/fhlin_admin/workspace/seeg/subjects/s031_post/mri/orig.mgz).
+
+An image showing inner skull, outer skull, and outer skill geometries, as well as source points (in red) and SEEG electrode contacts (in blue) will be shown.
+
+[[https://github.com/fahsuanlin/labmanual/blob/master/images/seeg_bem_050719.png]]
+
+Generated files are:
+- s031_d10-{lh, rh}.dip: the dipole current source (3 orthogonal directions at each location)
+- s031_d10.seeg: locations of SEEG contacts
+- scalp.tri, skull.tri, cortex.tri: description on the geometry for skull and scalp boundaries.
+- s031_d10_bem.cond: the conductivity of materials between boundaries
+- s031_d10_bem.geom: a wrapper file for boundary geometries.
+
+
+## 4. Generate the forward solution by OpenMEEG 
+
+Use the following commands to generate the forward soluation for left and right hemispheres.
+
+```
+om_assemble -HeadMat s031_d10_bem.geom s031_d10_bem.cond s031_d10.hm 
+om_assemble -DSM s031_d10_bem.geom s031_d10_bem.cond s031_d10-lh.dip s031_d10-lh.dsm brain 
+om_assemble -DSM s031_d10_bem.geom s031_d10_bem.cond s031_d10-rh.dip s031_d10-rh.dsm brain 
+om_assemble -h2ipm s031_d10_bem.geom s031_d10_bem.cond s031_d10.seeg  s031_d10.h2ipm
+om_assemble -ds2ipm s031_d10_bem.geom s031_d10_bem.cond s031_d10-lh.dip s031_d10.seeg seeg-lh.ds2ipm
+om_assemble -ds2ipm s031_d10_bem.geom s031_d10_bem.cond s031_d10-rh.dip s031_d10.seeg seeg-rh.ds2ipm
+
+om_minverser s031_d10.hm s031_d10.hm_inv
+
+om_gain -InternalPotential s031_d10.hm_inv s031_d10-lh.dsm s031_d10.h2ipm seeg-lh.ds2ipm s031_d10-lh.gain.mat
+om_gain -InternalPotential s031_d10.hm_inv s031_d10-rh.dsm s031_d10.h2ipm seeg-rh.ds2ipm s031_d10-rh.gain.mat
+
+```
+Successful calculation gives you two Matlab data files for the forward solution with the source space in left (s031_d10-lh.gain.mat) and right (s031_d10-rh.gain.mat) hemispheres. 
+
+## 5. Prepare the forward solution for source modeling 
+[[This script file](https://github.com/fahsuanlin/labmanual/blob/master/scripts/make_seeg_fwd_050719.m)] prepares a Matlab data by combining the forward solution generated by OpenMEEG and other information, such as source locations, orientations, indices (used by FreeSurfer), and SEEG contact names. You need to provide the following:
+
+- file_fwd: a cell array of the forward solution generated by OpenMEEG. 
+- file_seeg_contact_postMR: the Matlab data file describing location of electrodes in the **post-surgery MRI** (e.g., electrode_040119_085342.mat).
+- file_source_fif: the source space described by MNE (e.g., s031-5-src.fif)
+
+Successful preparation gives you a Matlab data files (e.g., seeg_fwd_050719.mat).
+
+## 6. Estimate sources by minimum-norm estimates
+[[This script file](https://github.com/fahsuanlin/labmanual/blob/master/scripts/make_mne_050719.m)] calculates the minimum-norm estimates of the SEEG data. It needs the following:
+- file_fwd: the prepared forward solution Matlab data file (see step 4). We need this one to get the name of SEEG contacts in the calculated forward solutions.
+- file_erf: the evoked response file (see step 1).
+
+Successful execution generates two STC files, each of which describes the significance of current dipole strength over time for left and right hemispheres, for each condition.
+
+## 7. Examine minimum-norm estimates
+[[This script file](https://github.com/fahsuanlin/labmanual/blob/master/scripts/show_mne_050719.m)] helps you examine the distribution and time courses of the significance of the estimated current over the cortex.
+
+[[https://github.com/fahsuanlin/labmanual/blob/master/images/seeg_mne_spacetime.png]]
+
+## 7. Morph between subjects 
+[[This script file](https://github.com/fahsuanlin/labmanual/blob/master/scripts/morph_mne_050719.m)] morphs the STC files from a source subject (e.g., s031) to a target subject (e.g., fsaverage). This allows you to do group-averaging or other 2nd-level analysis.
