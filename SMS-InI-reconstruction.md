@@ -1,6 +1,9 @@
 These are routines for SMS-InI data analysis. These scripts were tested based on data at 
 ## 1 convert meas.dat into Matlab
 
+The following is the content of the [[script file](https://github.com/fahsuanlin/labmanual/blob/master/scripts/smsini_meas2mat_32ch.m)].
+
+
 ```
 >>close all; clear all;
 >>addpath(genpath('/autofs/space/maki6_001/users/eva/toolbox/tool_mb_recon/'));
