@@ -12,3 +12,10 @@ The following is the content of the [[script file](https://github.com/fahsuanlin
 >>run_recon_mb_vbvd('/space/maki7/users/fhlin/smsini_array_nccu/063019/meas/32ch_TWIX/',sprintf('%s/%s/',pdir,subfolder_for_meas));
 ```
 
+## 2 convert Matlab data into reference scan data and accelerated scan data
+
+### 2.1 convert to the reference scan
+Run [[script file](https://github.com/fahsuanlin/labmanual/blob/master/scripts/smsini_make_ref_32ch.m)].
+
+### 2.2 convert to the reference scan
+Run [[script file](https://github.com/fahsuanlin/labmanual/blob/master/scripts/smsini_make_acc_32ch.m)].
