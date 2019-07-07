@@ -22,6 +22,10 @@ Run [[script file](https://github.com/fahsuanlin/labmanual/blob/master/scripts/s
 ## 3 Prepare the stimulus onsets
 This procedure is to prepare a few "paradigm files", each of which describes the onset of different stimuli. These files will be used for subsequent event-related hemodynamic response estimation by the General Linear Model. [[An example script file](https://github.com/fahsuanlin/labmanual/blob/master/scripts/make_soa_32ch.m)] is included here for your reference.
 
-## 4 event-related hemodynamic response estimation by the General Linear Model. 
+## 4 Estimate event-related hemodynamic response by the General Linear Model. 
 Use [[this script file](https://github.com/fahsuanlin/labmanual/blob/master/scripts/fmri_soa_glm_32ch.m)] to estimate the hemodynamic responses and their statistical inferences.
+
+## Aux. Estimate time-domain signal-to-noise ratio (tSNR)
+Use [[this script file](https://github.com/fahsuanlin/labmanual/blob/master/scripts/tsnr_32ch.m)] to estimate the tSNR of the SMS-InI data. The results can be displayed by using [[this script file](https://github.com/fahsuanlin/labmanual/blob/master/scripts/show_tsnr.m)].
+
 
