@@ -1,4 +1,4 @@
-Welcome to the wiki of my lab manuals! Here are lots of scripts for magnetic resonance imaging (MRI), magnetoencephalography (MEG), and electroencephalography (EEG). 
+Welcome to the wiki of my lab! Here are lots of scripts for magnetic resonance imaging (MRI), magnetoencephalography (MEG), and electroencephalography (EEG). 
 
 
 The web site of our lab is [here](http://linbrainlab.org).  
