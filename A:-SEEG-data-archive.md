@@ -7,6 +7,11 @@ All data are currently stored at `/space/maki7/1/nissen_eegmri`. This will be ta
 Inside `ROOT`, `tasked_seeg` is the folder to store SEEG data, including raw data and processed data. There are four folders within `ROOT/tasked_seeg`:
 ##  `anaeeg`
 This folder includes sub-folders named after **projects**, such as `AV`, `MOTOR`, and `Tone`. These are the **EEG analysis** results, including both preprocessing (such as `ROOT/anaeeg/Tone/preprocessing`) and analyses after processing (such as ERP at `ROOT/anaeeg/Tone/erp` and source modeling at `ROOT/anaeeg/Tone/source_modeling_wb`).
+### Folder `freesurfer`
+This is the folder to store the FreeSurfer reconstructions using MRI obtained **before** and **after** electrode implantation. For subject, for example, s041, these are folder `s041` and `s041_post`, respectively.
+
+There is also `s041_contact_loc` folder, which stores the electrode contact locations in native **pre-surgery MRI** space. This procedures are described [here](https://github.com/fahsuanlin/fhlin_toolbox/wiki/SEEG:-register-electrodes-to-MRI) and [here](https://github.com/fahsuanlin/fhlin_toolbox/wiki/SEEG:-register-electrodes-to-MRI-(II)).
+
 ##  `anaimag`
 This folder includes sub-folders named after **projects**, such as `freesurfer`, `AV`, and `Tone`. These are the **image analysis** results, including FreeSurfer reconstructions (such as `ROOT/anaimag/freesurfer`) and analyses for each project (such as the project "AV" at `ROOT/anaimag/AV/`).
 ##  `rawdata`
