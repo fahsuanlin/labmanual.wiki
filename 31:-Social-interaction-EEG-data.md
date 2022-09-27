@@ -20,7 +20,7 @@ All MRI data were measured on a 3T MRI scanner using a 64-channel head-neck rece
 
 EEG data can be accessed by [[University of Toronto OneDrive folder](https://utoronto-my.sharepoint.com/:f:/r/personal/fahsuan_lin_utoronto_ca/Documents/public_data/perspective?csf=1&web=1&e=faB09h)].
 
-[[https://github.com/fahsuanlin/labmanual/blob/master/images/scene_tiles_annot.png]]
+[[https://github.com/fahsuanlin/labmanual/blob/master/images/basketball_scenes_121721_composite_annot.png]]
 
 
 
