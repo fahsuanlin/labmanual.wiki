@@ -16,7 +16,7 @@ Two movie clips were professionally filmed with the same crew (four players) to 
 ### EEG collection
 EEG data (NicoletOne, Natus, Pleasanton, CA, USA) were sampled at 256 Hz at 21 channels. The topology of EEG electrodes followed the international 10-20 system. EEG was recorded continuously for each participant for the whole duration of the movie clip using a 20-channel cap.
 
-EEG data can be accessed by [[University of Toronto OneDrive folder](https://utoronto-my.sharepoint.com/:f:/r/personal/fahsuan_lin_utoronto_ca/Documents/public_data/perspective?csf=1&web=1&e=faB09h)].
+EEG data from [ADHD patients(https://utoronto-my.sharepoint.com/:u:/g/personal/fahsuan_lin_utoronto_ca/EYM3aUhb9ndJvXokFf0TCoEBM3qtBVEhnnogXCLqItxvIw?e=EAdUbw)].
 
 [[https://github.com/fahsuanlin/labmanual/blob/master/images/basketball_scenes_121721_composite_annot.png]]
 
