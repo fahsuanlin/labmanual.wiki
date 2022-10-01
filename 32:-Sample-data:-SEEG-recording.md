@@ -3,7 +3,7 @@ Music is a potent means in shaping our emotion, perception, and cognition. We at
 ### Experiment design
 All patients and participants joined this study with written informed consents after the approval of the Institute Review Board of Taipei Veteran General Hospital. Auditory stimulus including three songs (Song 1: “Doraemon” theme song, Song 2: “Brahms Piano Concerto No. 1”, and Song 3: “Lost stars” from Adam Levine). Each participant listened to each song twice in a randomized order.
 
-[[https://github.com/fahsuanlin/labmanual/blob/master/images/basketball_scenes_121721_composite_annot.png]]
+[[https://github.com/fahsuanlin/labmanual/blob/master/images/.png]]
 
 The acoustic stimuli are [here]().
 
