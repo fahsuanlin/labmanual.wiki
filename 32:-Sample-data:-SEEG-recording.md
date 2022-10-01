@@ -10,5 +10,11 @@ The acoustic stimuli are [here]().
 ### SEEG collection
 Electrophysiological responses were measured from six epilepsy patients by stereotactic electroencephalography (sEEG). All patients had an electrode (Ad-Tech Medical Instrument, Oak Creek, WI, USA) with up to eight contacts (5 mm separation) at the temporal lobe. Pre-surgery and post-surgery structural MRI’s were obtained from patients to identify electrode and contacts locations. The same three songs were presented to each patient, who listened to each song twice in a randomized order.
 
+
 ### MRI collection
 MRI data were acquired on a 3T MRI systems (Skyra, Siemens) with a 32-channel whole-head coil array. Structural images were acquired with MPRAGE in a 1-mm isotropic resolution before and after electrode implantation. 
+
+s025: MRI and Freesurfer recon for data collected [before]() and [after]() electrode implantation
+s031: MRI and Freesurfer recon for data collected [before]() and [after]() electrode implantation
+s035: MRI and Freesurfer recon for data collected [before]() and [after]() electrode implantation
+
