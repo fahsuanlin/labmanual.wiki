@@ -31,3 +31,4 @@ The SEEG data consists of variable `erf_all`, which includes the SEEG measuremen
 The electrode locations are stored in the `electrode` variable.  For each electrode, there are `name`, `spacing`, `n_contact`, and `coord` fields for each electrode for its name, spacing between contacts (in mm), the number of contacts on the electrode, and coordinates, respectively. The coordinates are in FreeSurfer surface coordinates for each patient. See [this page](https://github.com/fahsuanlin/labmanual/wiki/01.-FreeSurfer-coordinate-system) for coordinate transformation. To render eletrode contacts on the **pre-implantation** FreeSurfer MRI model, please consult [this script](https://github.com/fahsuanlin/labmanual/blob/master/scripts/show_electrode_preop_mri.m).
 
 
+[[https://github.com/fahsuanlin/labmanual/blob/master/images/s035_brain_electrodes.png]]
