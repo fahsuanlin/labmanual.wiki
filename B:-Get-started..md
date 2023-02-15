@@ -27,3 +27,19 @@ The STC file format is a convenient tool for 2D data representation. In neuroima
 `sample_period` is a scalar used for representing the sampling period of the time series (typically in milliseconds).
 
 **NOTE** In cases of using STC files to represent spatial distributions across different *frequencies*, the `onset_latency` and `sample_period` may not mean anything as the frequency step can be different between distributions, such as in a log-scale grid.
+
+## 3. Visualizing STC files
+
+### 3.1 Subjects directory setup
+You must have FreeSurfer installed. You should set the environment variable `SUBJECTS_DIR` to the FreeSurfer reconstruction folder containing not only the subject of your interest but also the `fsaverage` subject. 
+
+### 3.2 Read file and render in Matlab
+Read a STC file and show the results
+
+```
+[stc,v]=inverse_read_stc(stc_file); %the variable stc_file contains the path and the file name of an STC file
+
+etc_render_fsbrain('hemi','lh','overlay_vertex',v,'overlay_stc',stc); %for left hemisphere rendering
+
+etc_render_fsbrain('hemi','rh','overlay_vertex',v,'overlay_stc',stc); %for right hemisphere rendering
+```
