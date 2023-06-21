@@ -26,13 +26,21 @@ SUBJECTS_DIR
 
 Freesurfer reconstructions use different file formats for different purposes
 
-- .mgz, .mgh: brain volume images (3D)
-- lh.xxxx, rh.xxxx: brain surface models and information
+- .mgz, .mgh: brain volume images (3D); typically within `mri` folder
+- lh.xxxx, rh.xxxx: brain surface models and information; typically within `surf` folder
 
 ## Some details for each folder
 
+**NOTE** useful page [here](https://surfer.nmr.mgh.harvard.edu/fswiki/FsTutorial/OutputData_freeviewV6.0).
 
-
+- mri
+  - orig.mgz: the MRI used for reconstructing everything
+  - T1.mgz: the MRI after 
+  - brain.mgz
+  - wm.mgz
+  - .mgz
+  - orig.mgz
+  - orig.mgz
 ```
 close all; clear all;
 
