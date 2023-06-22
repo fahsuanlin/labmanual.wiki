@@ -49,9 +49,13 @@ Freesurfer reconstructions use different file formats for different purposes
 
 - surf
   - ?h.pial: pial surface model
+[[https://github.com/fahsuanlin/labmanual/blob/master/images/fs_surf_pial.png]]
   - ?h.smoothwm: white-gray matter boundary surface model
+[[https://github.com/fahsuanlin/labmanual/blob/master/images/fs_surf_smoothwm.png]]
   - ?h.inflated: inflated brain surface model
+[[https://github.com/fahsuanlin/labmanual/blob/master/images/fs_surf_inflated.png]]
   - ?h.sphere: spherical brain surface model
+[[https://github.com/fahsuanlin/labmanual/blob/master/images/fs_surf_sphere.png]]
   - ?h.curv: local curvature
 - label
   - ?h.aparc.annot: ROIs for cortical parcellation
