@@ -41,8 +41,11 @@ Freesurfer reconstructions use different file formats for different purposes
   - brain.mgz: brain volume after skull stripping
 [[https://github.com/fahsuanlin/labmanual/blob/master/images/fs_brain.png]]
   - wm.mgz: white matter volume
+[[https://github.com/fahsuanlin/labmanual/blob/master/images/fs_white.png]]
   - aseg.mgz: brain segmentation labels
+[[https://github.com/fahsuanlin/labmanual/blob/master/images/fs_aseg.png]]
   - orig.mgz: the input MRI volume for FreeSurfer reconstruction
+[[https://github.com/fahsuanlin/labmanual/blob/master/images/fs_orig.png]]
 
 - surf
   - ?h.pial: pial surface model
