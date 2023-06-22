@@ -35,12 +35,30 @@ Freesurfer reconstructions use different file formats for different purposes
 
 - mri
   - orig.mgz: the MRI used for reconstructing everything
-  - T1.mgz: the MRI after 
-  - brain.mgz
-  - wm.mgz
-  - .mgz
-  - orig.mgz
-  - orig.mgz
+[[https://github.com/fahsuanlin/labmanual/blob/master/images/fs_orig.png]]
+  - T1.mgz: the MRI after intensity normalization (and other correction)
+[[https://github.com/fahsuanlin/labmanual/blob/master/images/fs_t1.png]]
+  - brain.mgz: brain volume after skull stripping
+[[https://github.com/fahsuanlin/labmanual/blob/master/images/fs_brain.png]]
+  - wm.mgz: white matter volume
+  - aseg.mgz: brain segmentation labels
+  - orig.mgz: the input MRI volume for FreeSurfer reconstruction
+
+- surf
+  - ?h.pial: pial surface model
+  - ?h.smoothwm: white-gray matter boundary surface model
+  - ?h.inflated: inflated brain surface model
+  - ?h.sphere: spherical brain surface model
+  - ?h.curv: local curvature
+- label
+  - ?h.aparc.annot: ROIs for cortical parcellation
+- stats
+  - brainvol.stats: brain volume information
+- bem
+  This folder is typically used in EEG/MEG source modeling to store Boundary Element Model data.
+
+
+
 ```
 close all; clear all;
 
