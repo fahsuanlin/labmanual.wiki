@@ -75,9 +75,9 @@ Saving STC files can be done using `inverse_write_stc.m` in our toolbox.
 Volumetric fMRI data stored in **nii** or **nii.gz ** formats can be visualized by 3D image viewers, such as [Mango](https://mangoviewer.com/mango.html). 
 
 STC files can be visualized by [our Matlab toolbox](https://github.com/fahsuanlin/fhlin_toolbox). See examples of
-- [show brain surfaces and check coordinates] (https://github.com/fahsuanlin/fhlin_toolbox/wiki/Render-brain-and-check-brain-coordinates)
-- [show brain surfaces with a static overlay] (https://github.com/fahsuanlin/fhlin_toolbox/wiki/Render-brain-with-an-overlay)
-- [show brain surfaces with a dynamic overlay] (https://github.com/fahsuanlin/fhlin_toolbox/wiki/Render-brain-with-a-dynamic-overlay)
+- [show brain surfaces and check coordinates](https://github.com/fahsuanlin/fhlin_toolbox/wiki/Render-brain-and-check-brain-coordinates)
+- [show brain surfaces with a static overlay](https://github.com/fahsuanlin/fhlin_toolbox/wiki/Render-brain-with-an-overlay)
+- [show brain surfaces with a dynamic overlay](https://github.com/fahsuanlin/fhlin_toolbox/wiki/Render-brain-with-a-dynamic-overlay)
 
 ## Details of the resting-state fMRI
 The HCP resting-state fMRI data was acquired with a temporal resolution of 0.72 s/volume and a spatial resolution of 2 mm. The duration of the data was 864 s. Each run of data included 1,200 time points. 
