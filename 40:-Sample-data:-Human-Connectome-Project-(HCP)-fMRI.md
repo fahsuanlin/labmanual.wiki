@@ -15,10 +15,12 @@ Here are descriptions of downdloaded and prepared data for our exploration.
 Up to September 2023, we have downdloaded the following data:
 
 - structural MRI with FreeSurfer reconstruction
-- resting-state fMRI
-- working memory task fMRI
-- emotion task fMRI
-- social task fMRI
+- preprocessed resting-state fMRI
+- preprocessed working memory task fMRI
+- preprocessed emotion task fMRI
+- preprocessed social task fMRI
+
+Preprocessing was done by HCP with [fMRIPrep](https://fmriprep.org/en/stable/)
 
 ### Folder structures
 Each subject in the HCP has a 6-digit identifier. Preprocessed fMRI data were stored in the folder named after each identifier. For example, subject 100206 has a folder named as 100206 with the following sub-folders.
