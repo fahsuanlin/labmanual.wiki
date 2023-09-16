@@ -45,4 +45,9 @@ Refer to pages about how to read STC files in [python](https://github.com/Lin-Br
 
 ### Visualization
 
-Volumetric fMRI data are stored in **nii** or **nii.gz ** formats. These 4-dimensional (3D + time) data can be visualized by 3D image viewers, such as [Mango](https://mangoviewer.com/mango.html). 
+Volumetric fMRI data stored in **nii** or **nii.gz ** formats can be visualized by 3D image viewers, such as [Mango](https://mangoviewer.com/mango.html). 
+
+STC files can be visualized by [our Matlab toolbox](https://github.com/fahsuanlin/fhlin_toolbox). See examples of
+- [show brain surfaces and check coordinates] (https://github.com/fahsuanlin/fhlin_toolbox/wiki/Render-brain-and-check-brain-coordinates)
+- [show brain surfaces with a static overlay] (https://github.com/fahsuanlin/fhlin_toolbox/wiki/Render-brain-with-an-overlay)
+- [show brain surfaces with a dynamic overlay] (https://github.com/fahsuanlin/fhlin_toolbox/wiki/Render-brain-with-a-dynamic-overlay)
