@@ -16,38 +16,48 @@ Up to September 2023, we have downdloaded the following data:
 
 - structural MRI with FreeSurfer reconstruction
 - preprocessed resting-state fMRI
-rfMRI_REST1_LR_hp2000_clean.nii.gz
-rfMRI_REST1_RL_hp2000_clean.nii.gz
-rfMRI_REST2_LR_hp2000_clean.nii.gz
-rfMRI_REST2_RL_hp2000_clean.nii.gz
+
+_rfMRI_REST1_LR_hp2000_clean.nii.gz_
+
+_rfMRI_REST1_RL_hp2000_clean.nii.gz_
+
+_rfMRI_REST2_LR_hp2000_clean.nii.gz_
+
+_rfMRI_REST2_RL_hp2000_clean.nii.gz_
 
 - preprocessed working memory task fMRI
-tfMRI_WM_LR.nii.gz
-tfMRI_WM_RL.nii.gz
+
+_tfMRI_WM_LR.nii.gz_
+
+_tfMRI_WM_RL.nii.gz_
 
 - preprocessed emotion task fMRI
-tfMRI_EMOTION_LR.nii.gz
+
+_tfMRI_EMOTION_LR.nii.gz_
 
 - preprocessed social task fMRI
-tfMRI_SOCIAL_LR.nii.gz
 
-Preprocessing was done by HCP with [fMRIPrep](https://fmriprep.org/en/stable/)
+_tfMRI_SOCIAL_LR.nii.gz_
+
+Preprocessing was done by HCP with [fMRIPrep](https://fmriprep.org/en/stable/). In the file name, 'LR' and 'RL' denotes the order of the phase-encoding direction. **NOTE** Some participants has only one phase encoding direction. Some participants have resting-state fMRI only 'LR' and 'RL' once (no 'REST2' data).
 
 ### Folder structures
 Each subject in the HCP has a 6-digit identifier. Preprocessed fMRI data were stored in the folder named after each identifier. For example, subject 100206 has a folder named as 100206 with the following sub-folders.
 
 > 100206 
 >> Preprocessed
->>
->> 
-> 1003xx
+>> analysis
+
+The `analysis` folder stores the STC files (fMRI values painted over the cortical surfaces). Please see below for further details.
+
+we also have 'subjects' folder storing the FreeSurfer reconstruction for all HCP participants.
 > subjects
 >> 100206
 >> 1003xx
 
 
 ## File access
-### reading
+### Reading
 FreeSurfer reconstructions for each subject was stored in folders inside `subjects`. Refer to [this page]() about FreeSurfer reconstruction.
 
 Volumetric fMRI data are stored in **nii** or **nii.gz ** formats. [nibable](https://nipy.org/nibabel/) can read these files in python. In Matlab, `MRIread.m` offered by FreeSurfer can be used to read these files. These Matlab routines are at `matlab` folder inside FreeSurfer home directory.
@@ -66,4 +76,5 @@ STC files can be visualized by [our Matlab toolbox](https://github.com/fahsuanli
 - [show brain surfaces with a dynamic overlay] (https://github.com/fahsuanlin/fhlin_toolbox/wiki/Render-brain-with-a-dynamic-overlay)
 
 ## Details of the resting-state fMRI
-The HCP resting-state fMRI data was acquired with a temporal resolution of 0.75 s/volume and a spatial resolution of 2 mm. The duration of the data was  
+The HCP resting-state fMRI data was acquired with a temporal resolution of 0.72 s/volume and a spatial resolution of 2 mm. The duration of the data was 864 s. Each run of data included 1,200 time points. 
+** NOTE ** In STC file, the last time point was dropped. So STC files have only 1,199 time points for the resting-state fMRI data.
