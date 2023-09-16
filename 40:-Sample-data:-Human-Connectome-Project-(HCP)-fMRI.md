@@ -9,7 +9,7 @@ Here are descriptions of downdloaded and prepared data for our exploration.
 ### Location
 
 - Sunnybrook server: Data are at /space_lin1/hcp.
-- NCCU server:  Data are at /space/maki9/users/fhlin/hcp.
+- Taipei server:  Data are at /space/maki9/users/fhlin/hcp.
 
 ### Contents
 Up to September 2023, we have downdloaded the following data for 1,133 participants from the HCP young adult database:
