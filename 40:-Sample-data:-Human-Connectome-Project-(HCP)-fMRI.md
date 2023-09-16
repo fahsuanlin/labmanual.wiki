@@ -35,4 +35,14 @@ Each subject in the HCP has a 6-digit identifier. Preprocessed fMRI data were st
 
 ## File access
 ### reading
-FreeSurfer reconstructions for each subject was stored in folders inside `subjects`. Refer to [this page] about FreeSurfer reconstruction.
+FreeSurfer reconstructions for each subject was stored in folders inside `subjects`. Refer to [this page]() about FreeSurfer reconstruction.
+
+Volumetric fMRI data are stored in **nii** or **nii.gz ** formats. [nibable](https://nipy.org/nibabel/) can read these files in python. In Matlab, `MRIread.m` offered by FreeSurfer can be used to read these files. These Matlab routines are at `matlab` folder inside FreeSurfer home directory.
+
+We also prepared fMRI data on the cortical surfaces to allow for more efficient processing. Specifically, raw fMRI data were spatially registered to individual's structural MRI. This registration was used to morph fMRI signals from the whole brain onto cortical surfaces of left and right hemispheres at each time instant. FreeSurfer also allows us to spatially transform individual's fMRI data onto a standard atlas space (MNI305) to simplify the group-level analysis. These data were stored in the **.stc format**.
+
+Refer to pages about how to read STC files in [python](https://github.com/Lin-Brain-Lab/machine_learning/wiki/2.-Data-input-and-output-in-Python) and [Matlab](https://github.com/Lin-Brain-Lab/machine_learning/wiki/1.-Data-input-and-output-in-Matlab#1-read-in-house-fmri-data).
+
+### Visualization
+
+Volumetric fMRI data are stored in **nii** or **nii.gz ** formats. These 4-dimensional (3D + time) data can be visualized by 3D image viewers, such as [Mango](https://mangoviewer.com/mango.html). 
