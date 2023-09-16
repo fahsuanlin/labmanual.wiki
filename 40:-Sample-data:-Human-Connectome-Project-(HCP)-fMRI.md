@@ -12,7 +12,7 @@ Here are descriptions of downdloaded and prepared data for our exploration.
 - NCCU server:  Data are at /space/maki9/users/fhlin/hcp.
 
 ### Contents
-Up to September 2023, we have downdloaded the following data:
+Up to September 2023, we have downdloaded the following data for 1,133 participants from the HCP young adult database:
 
 - structural MRI with FreeSurfer reconstruction
 - preprocessed resting-state fMRI
