@@ -35,4 +35,4 @@ Each subject in the HCP has a 6-digit identifier. Preprocessed fMRI data were st
 
 ## File access
 ### reading
-FreeSurfer reconstructions for each subject was stored in folders inside `subjects`
+FreeSurfer reconstructions for each subject was stored in folders inside `subjects`. Refer to [this page] about FreeSurfer reconstruction.
