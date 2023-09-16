@@ -16,9 +16,20 @@ Up to September 2023, we have downdloaded the following data:
 
 - structural MRI with FreeSurfer reconstruction
 - preprocessed resting-state fMRI
+rfMRI_REST1_LR_hp2000_clean.nii.gz
+rfMRI_REST1_RL_hp2000_clean.nii.gz
+rfMRI_REST2_LR_hp2000_clean.nii.gz
+rfMRI_REST2_RL_hp2000_clean.nii.gz
+
 - preprocessed working memory task fMRI
+tfMRI_WM_LR.nii.gz
+tfMRI_WM_RL.nii.gz
+
 - preprocessed emotion task fMRI
+tfMRI_EMOTION_LR.nii.gz
+
 - preprocessed social task fMRI
+tfMRI_SOCIAL_LR.nii.gz
 
 Preprocessing was done by HCP with [fMRIPrep](https://fmriprep.org/en/stable/)
 
@@ -53,3 +64,6 @@ STC files can be visualized by [our Matlab toolbox](https://github.com/fahsuanli
 - [show brain surfaces and check coordinates] (https://github.com/fahsuanlin/fhlin_toolbox/wiki/Render-brain-and-check-brain-coordinates)
 - [show brain surfaces with a static overlay] (https://github.com/fahsuanlin/fhlin_toolbox/wiki/Render-brain-with-an-overlay)
 - [show brain surfaces with a dynamic overlay] (https://github.com/fahsuanlin/fhlin_toolbox/wiki/Render-brain-with-a-dynamic-overlay)
+
+## Details of the resting-state fMRI
+The HCP resting-state fMRI data was acquired with a temporal resolution of 0.75 s/volume and a spatial resolution of 2 mm. The duration of the data was  
