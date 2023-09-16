@@ -48,12 +48,13 @@ Each subject in the HCP has a 6-digit identifier. Preprocessed fMRI data were st
 >> Preprocessed
 >> analysis
 
-The `analysis` folder stores the STC files (fMRI values painted over the cortical surfaces). Please see below for further details.
+The `Preprocessed` folder stores all preprocessed volumetric data (.nii.gz format) offered by HCP. The `analysis` folder stores the STC files, which are fMRI values painted over the cortical surfaces. Please see below for further details.
 
 we also have 'subjects' folder storing the FreeSurfer reconstruction for all HCP participants.
 > subjects
 >> 100206
->> 1003xx
+>> 100307
+>> ...
 
 
 ## File access
