@@ -77,4 +77,4 @@ STC files can be visualized by [our Matlab toolbox](https://github.com/fahsuanli
 
 ## Details of the resting-state fMRI
 The HCP resting-state fMRI data was acquired with a temporal resolution of 0.72 s/volume and a spatial resolution of 2 mm. The duration of the data was 864 s. Each run of data included 1,200 time points. 
-** NOTE ** In STC file, the last time point was dropped. So STC files have only 1,199 time points for the resting-state fMRI data.
+**NOTE** In STC file, the last time point was dropped. So STC files have only 1,199 time points for the resting-state fMRI data.
