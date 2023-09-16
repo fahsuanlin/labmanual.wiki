@@ -65,6 +65,10 @@ Volumetric fMRI data are stored in **nii** or **nii.gz ** formats. [nibable](htt
 We also prepared fMRI data on the cortical surfaces to allow for more efficient processing. Specifically, raw fMRI data were spatially registered to individual's structural MRI. This registration was used to morph fMRI signals from the whole brain onto cortical surfaces of left and right hemispheres at each time instant. FreeSurfer also allows us to spatially transform individual's fMRI data onto a standard atlas space (MNI305) to simplify the group-level analysis. These data were stored in the **.stc format**.
 
 Refer to pages about how to read STC files in [python](https://github.com/Lin-Brain-Lab/machine_learning/wiki/2.-Data-input-and-output-in-Python) and [Matlab](https://github.com/Lin-Brain-Lab/machine_learning/wiki/1.-Data-input-and-output-in-Matlab#1-read-in-house-fmri-data).
+### Writing
+FreeSurfer Matlab rountines offer `MRIwrite.m` to save volumetric fMRI data. This can be done for either 3D or 4D (3D + time) images.
+
+Saving STC files can be done using `inverse_write_stc.m` in our toolbox.
 
 ### Visualization
 
@@ -77,4 +81,4 @@ STC files can be visualized by [our Matlab toolbox](https://github.com/fahsuanli
 
 ## Details of the resting-state fMRI
 The HCP resting-state fMRI data was acquired with a temporal resolution of 0.72 s/volume and a spatial resolution of 2 mm. The duration of the data was 864 s. Each run of data included 1,200 time points. 
-**NOTE** In STC file, the last time point was dropped. So STC files have only 1,199 time points for the resting-state fMRI data.
+**NOTE:** In STC file, the last time point was dropped. So STC files have only 1,199 time points for the resting-state fMRI data.
