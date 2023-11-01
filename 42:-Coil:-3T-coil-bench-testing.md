@@ -1,3 +1,5 @@
+Here are steps to test coil(s) on the bench to see if they are properly tuned and matched. Please refer to [the schematics](https://github.com/fahsuanlin/labmanual/wiki/41.-Coil:-3T-coil-schematics) for components.
+
 ## Resonance frequency tuning
 
 Changing the capacitor value on the coil with switches SW1 and SW2 off can change the resonance frequency. Here we use the double probe to measure S12.
