@@ -4,8 +4,15 @@ Changing the capacitor value on the coil with switches SW1 and SW2 off can chang
 
 [![Video demo](https://github.com/fahsuanlin/labmanual/blob/master/images/coil_tuning.png)](https://drive.google.com/file/d/1StqJwQycTzeJRBOxIA8UMymn4baw3u3W/view?usp=sharing)
 
-[![Resonance frequency tuning](https://github.com/fahsuanlin/labmanual/blob/master/images/coil_tuning.png)](https://drive.google.com/file/d/1StqJwQycTzeJRBOxIA8UMymn4baw3u3W/view?usp=sharing)
 
-## 
+## Pre-amplifier decoupling
 
-## 
+Turning on switches SW1 and SW2 connects the coil with the pre-amplifier via the impedance matching network. A characteristic "M" shape waveform will be shown in the S21 plot when the coil is matched to the low input-impedance pre-amplifier.
+
+[![Video demo](https://github.com/fahsuanlin/labmanual/blob/master/images/coil_preamp_matching.png)](https://drive.google.com/file/d/1StqJwQycTzeJRBOxIA8UMymn4baw3u3W/view?usp=sharing)
+
+## Overlapping coils to reduce the mutual coupling
+Appropriate overlapping between the neighboring coils is the most common approach to reduce the mutual inductance of neighboaring coils. In this demo, we first turned off SW1 and SW2. Then the distance between two coils was adjusted until the S21 plot shows a nice peak.
+
+[![Video demo](https://github.com/fahsuanlin/labmanual/blob/master/images/coil_overlapping.png)](https://drive.google.com/file/d/1StqJwQycTzeJRBOxIA8UMymn4baw3u3W/view?usp=sharing)
+
