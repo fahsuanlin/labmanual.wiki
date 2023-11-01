@@ -16,3 +16,10 @@ Appropriate overlapping between the neighboring coils is the most common approac
 
 [![Video demo](https://github.com/fahsuanlin/labmanual/blob/master/images/coil_overlapping.png)](https://drive.google.com/file/d/1StqJwQycTzeJRBOxIA8UMymn4baw3u3W/view?usp=sharing)
 
+
+
+## Testing two coils on tuning and matching
+With separately tuned and matched coils, connect both of them to the pre-amplifier. Turn on and off SW1 and SW2 switches to make sure that both coils are tuned (SW1 and SW2 off; single peak S12), decoupled between each other (SW1 and SW2 off; single peak S12), and matched (SW1 and SW2 on; M-shape S12).
+
+[![Video demo](https://github.com/fahsuanlin/labmanual/blob/master/images/coil_preamp_overlapping_matching.png)](https://drive.google.com/file/d/1StqJwQycTzeJRBOxIA8UMymn4baw3u3W/view?usp=sharing)
+
