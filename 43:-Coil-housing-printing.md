@@ -1,6 +1,6 @@
 ## Fortus 400mc FDM
 
-Printing coil housing (or other 3D object) using Fortus 400mc FDM. 3D models have been printed in the STL format.
+Printing coil housing (or other 3D object) using Fortus 400mc FDM. 3D models have been printed in the STL format. The Insight and Control Center software are for Windows and offered by Stratsys.
 
 ### 1. Load model to Insight.
 
