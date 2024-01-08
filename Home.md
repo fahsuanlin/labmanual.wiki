@@ -120,3 +120,7 @@ These are pages from [fhlin_toolbox repo](https://github.com/fahsuanlin/fhlin_to
 - [Coil test rig for selective detuning](https://github.com/fahsuanlin/labmanual/wiki/24.-Coil:-TIM-4G-coil-test-rig)
 
 - [3T receiver coil circuits](https://github.com/fahsuanlin/labmanual/wiki/41.-Coil:-3T-coil-schematics)
+
+- [Siemens Tim 4G coil files](https://github.com/fahsuanlin/labmanual/wiki/34.-Coil:-Coil-code-read-and-write)
+
+- [Impedance matching for 3T and 7T coils](https://github.com/fahsuanlin/labmanual/wiki/45.-Coil:-Matching-circuits)
