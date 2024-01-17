@@ -23,3 +23,9 @@ With separately tuned and matched coils, connect both of them to the pre-amplifi
 
 [![Video demo](https://github.com/fahsuanlin/labmanual/blob/master/images/coil_preamp_overlapping_matching.png)](https://drive.google.com/file/d/14_YsfJlf_e3SzKQQXsoPXov67f7VG7RG/view?usp=sharing)
 
+
+## Testing detuning
+Detuning is an important safe feature for receiver coils. During MRI excitation, the receiver coils should be "detuned": their resonant frequency should be away from the Larmor frequency in order to avoid the interference to the MR signal excitation and aberrant E-fields. We used "active detuning" here: The detuning signal was enabled by an external DC current to forward bias a L-C resonant circuit, which interrupted the resonant frequency of the receiver coils. 
+
+The S12 measurement using a double problem shows that: during the "tuned" state, there was a characteristic "M" shape with the central dip matched the Larmor frequency. As we turned on the external signal to "detune" the coil, the S12 measurement dropped significantly. We particularly tuned the inductor in the detuning circuit such that the receiver coil has the most detuned performance (most significant S12 drop).
+[![Video demo](https://github.com/fahsuanlin/labmanual/blob/master/images/coil_detuning.png)](https://drive.google.com/file/d/14_YsfJlf_e3SzKQQXsoPXov67f7VG7RG/view?usp=sharing)
