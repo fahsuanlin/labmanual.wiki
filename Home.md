@@ -44,6 +44,8 @@ My lab page in Sunnybrook is [here](https://sunnybrook.ca/research/content/?page
   
 - [EEG artifact suppression](https://github.com/fahsuanlin/labmanual/wiki/18.-Suppression-of-artifacts-in-EEG-collected-inside-MRI)
 
+- [Processing of sample data of steady-state visual evoked potentials](https://github.com/fahsuanlin/labmanual/wiki/37.-EEG-MRI-analysis)
+
 - [EEG evoked potentials and source analysis](https://github.com/fahsuanlin/labmanual/wiki/02.-EEG-analysis-stream)
 
 ## MEG 
