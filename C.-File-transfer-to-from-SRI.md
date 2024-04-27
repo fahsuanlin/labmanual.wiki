@@ -5,6 +5,11 @@ This is a page about file transferring **outside SRI** to our servers at the int
 
 Establish an SSH tunnel from your local computer to lin1 or lin2 server at SRI at a command window:
 
+- lin1
+```
+$ ssh -L 2222:142.76.29.235:22 fhlin@142.76.1.189
+```
+- lin2
 ```
 $ ssh -L 2222:142.76.25.154:22 fhlin@142.76.1.189
 ```
@@ -15,6 +20,7 @@ While we are using the old robin to login, you should use your password for new 
 **NOTE:** Keep this window alive!
 
 IP for lin1: 142.76.29.235
+
 IP for lin2: 142.76.25.154
 
 
