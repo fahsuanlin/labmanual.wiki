@@ -23,7 +23,6 @@ IP for lin1: 142.76.29.235
 
 IP for lin2: 142.76.25.154
 
-
 ## 2. Copy files through the SSH tunnel
 
 Use scp to copy files.
