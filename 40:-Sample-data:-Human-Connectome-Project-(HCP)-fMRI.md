@@ -5,6 +5,9 @@ Here are descriptions of downdloaded and prepared data for our exploration.
 
 ## Data 
 
+### Access approval
+
+[Register](https://www.humanconnectome.org/study/hcp-young-adult/document/wu-minn-hcp-consortium-open-access-data-use-terms) to enable your HCP data access formally.
 
 ### Location
 
