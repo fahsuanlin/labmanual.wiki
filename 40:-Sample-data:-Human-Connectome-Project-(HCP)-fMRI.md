@@ -15,10 +15,18 @@ Here are descriptions of downdloaded and prepared data for our exploration.
 - Taipei server:  Data are at /space/maki9/fhlin/hcp.
 
 ### Contents
+
+- [demongraphic info (with behavior measurements)](https://github.com/fahsuanlin/labmanual/blob/master/scripts/unrestricted_fahsuanlin_1_30_2023_4_44_18.csv)
+
+- [explanations of variables (dictionary)](https://github.com/fahsuanlin/labmanual/blob/master/scripts/HCP_S1200_DataDictionary_Aug_22_2023.csv)
+
+
 Up to September 2023, we have downdloaded the following data for 1,133 participants from the HCP young adult database:
 
-- structural MRI with FreeSurfer reconstruction
-- preprocessed resting-state fMRI
+- structural MRI (with FreeSurfer reconstruction)
+
+- functional MRI
+- preprocessed resting-state fMRI:
 
 _rfMRI_REST1_LR_hp2000_clean.nii.gz_
 
