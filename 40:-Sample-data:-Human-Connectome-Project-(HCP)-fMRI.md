@@ -84,7 +84,11 @@ Saving STC files can be done using `inverse_write_stc.m` in our toolbox.
 
 ### Visualization
 
-Volumetric fMRI data stored in **nii** or **nii.gz ** formats can be visualized by 3D image viewers, such as [Mango](https://mangoviewer.com/mango.html). 
+Volumetric fMRI data stored in **nii** or **nii.gz ** formats can be visualized by 3D image viewers, such as [Mango](https://mangoviewer.com/mango.html). [linux/mac/windows] 
+
+[Freeview](https://surfer.nmr.mgh.harvard.edu/fswiki/FreeviewGuide/FreeviewIntroduction) is a good viewwer to visualize structural MRI and FreeSurfer reconstructions (surfaces, cortical parcellations, segmentations, labels, etc). [linux/mac]
+
+[MRIcro](https://people.cas.sc.edu/rorden/mricro/mricro.html) is a extensively used viewer for MRI data. [windows/linux]
 
 STC files can be visualized by [our Matlab toolbox](https://github.com/fahsuanlin/fhlin_toolbox). See examples of
 - [show brain surfaces and check coordinates](https://github.com/fahsuanlin/fhlin_toolbox/wiki/Render-brain-and-check-brain-coordinates)
@@ -92,5 +96,7 @@ STC files can be visualized by [our Matlab toolbox](https://github.com/fahsuanli
 - [show brain surfaces with a dynamic overlay](https://github.com/fahsuanlin/fhlin_toolbox/wiki/Render-brain-with-a-dynamic-overlay)
 
 ## Details of the resting-state fMRI
+
 The HCP resting-state fMRI data was acquired with a temporal resolution of 0.72 s/volume and a spatial resolution of 2 mm. The duration of the data was 864 s. Each run of data included 1,200 time points. 
+
 **NOTE:** In STC file, the last time point was dropped. So STC files have only 1,199 time points for the resting-state fMRI data.
