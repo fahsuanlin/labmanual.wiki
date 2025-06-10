@@ -110,3 +110,11 @@ The HCP resting-state fMRI data was acquired with a temporal resolution of 0.72 
 - Get the confound time courses at ventricle and white matter for each subject. These time courses will be considered 'confound' (disturbances) in many modeling. [script](https://github.com/fahsuanlin/labmanual/blob/master/scripts/get_native_ventricle_regressor_rest.m)
 
 - Identify files describing involuntary motions in the data collections. These files are provided for each subject at `Preprocessed/Movement_Regressors.txt`. These 12-columns table describes the motion in 6-degree of freedom and their temporal derivative. An example file for subject `100206` is [here](https://github.com/fahsuanlin/labmanual/blob/master/scripts/Movement_Regressors.txt).
+
+## Functional connectivity
+
+- Get the [Yeo's 17 network](https://pmc.ncbi.nlm.nih.gov/articles/PMC3174820/) topology, which has been defined in FreeSurfer `fsaverage` subject in `label` folder. Two annotation files are there: lh.Yeo2011_17Networks_N1000.annot and rh.Yeo2011_17Networks_N1000.annot.
+
+- For each network, we extracted time courses at all locations within the network and calculated the correlation coefficient matrix, which has the dimension n_voxel x n_voxel, where n_voxel depends on the network. The network strength was first taken as the average of upper-triangular part of this matrix. Then, we used [Fisher's transformation](https://en.wikipedia.org/wiki/Fisher_transformation) to convert the correlation coefficients into Z-scores considering the 0.72 s sampling time. Afterwards, the average and standard deviation of these Z-scores were calculated to quantify the average strength and fluctuation of a network.
+
+[This script](https://github.com/fahsuanlin/labmanual/blob/master/scripts/fconn_rest_hcp_yeo17netowrk_mc.m) included all calculations.
