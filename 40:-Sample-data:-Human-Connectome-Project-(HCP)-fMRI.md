@@ -106,3 +106,5 @@ The HCP resting-state fMRI data was acquired with a temporal resolution of 0.72 
 - Register fMRI data on structural MRI data using `fslregister`. [script](https://github.com/fahsuanlin/labmanual/blob/master/scripts/register_script_rest.m)
 
 - Morph the fMRI data onto `fsaverage` subject to generated left and right hemishere time courses (STC files). [script](https://github.com/fahsuanlin/labmanual/blob/master/scripts/vol2surf_processed_rest_script0.m)
+
+- Get the confound time courses at ventricle and white matter for each subject. These time courses will be considered 'confound' (disturbances) in many modeling. [script](https://github.com/fahsuanlin/labmanual/blob/master/scripts/get_native_ventricle_regressor_rest.m)
