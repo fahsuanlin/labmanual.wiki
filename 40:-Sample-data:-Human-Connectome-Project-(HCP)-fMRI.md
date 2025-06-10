@@ -108,3 +108,5 @@ The HCP resting-state fMRI data was acquired with a temporal resolution of 0.72 
 - Morph the fMRI data onto `fsaverage` subject to generated left and right hemishere time courses (STC files). [script](https://github.com/fahsuanlin/labmanual/blob/master/scripts/vol2surf_processed_rest_script0.m)
 
 - Get the confound time courses at ventricle and white matter for each subject. These time courses will be considered 'confound' (disturbances) in many modeling. [script](https://github.com/fahsuanlin/labmanual/blob/master/scripts/get_native_ventricle_regressor_rest.m)
+
+- Identify files describing involuntary motions in the data collections. These files are provided for each subject at `Preprocessed/Movement_Regressors.txt`. These 12-columns table describes the motion in 6-degree of freedom and their temporal derivative. An example file for subject `100206` is [here](https://github.com/fahsuanlin/labmanual/blob/master/scripts/Movement_Regressors.txt).
