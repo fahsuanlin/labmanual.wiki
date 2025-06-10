@@ -103,6 +103,8 @@ The HCP resting-state fMRI data was acquired with a temporal resolution of 0.72 
 
 ## Pre-processing of resting-state fMRI
 
+**[A list of all subject ID in this pre-processing](https://github.com/fahsuanlin/labmanual/blob/master/scripts/subject_list_all.txt)**
+
 - Register fMRI data on structural MRI data using `fslregister`. [script](https://github.com/fahsuanlin/labmanual/blob/master/scripts/register_script_rest.m)
 
 - Morph the fMRI data onto `fsaverage` subject to generated left and right hemishere time courses (STC files). [script](https://github.com/fahsuanlin/labmanual/blob/master/scripts/vol2surf_processed_rest_script0.m)
