@@ -113,7 +113,7 @@ The HCP resting-state fMRI data was acquired with a temporal resolution of 0.72 
 
 - Identify files describing involuntary motions in the data collections. These files are provided for each subject at `Preprocessed/Movement_Regressors.txt`. These 12-columns table describes the motion in 6-degree of freedom and their temporal derivative. An example file for subject `100206` is [here](https://github.com/fahsuanlin/labmanual/blob/master/scripts/Movement_Regressors.txt).
 
-## Functional connectivity
+## Functional connectivity matrix of the resting state
 
 - Get the [Yeo's 17 network](https://pmc.ncbi.nlm.nih.gov/articles/PMC3174820/) topology, which has been defined in FreeSurfer `fsaverage` subject in `label` folder. Two annotation files are there: lh.Yeo2011_17Networks_N1000.annot and rh.Yeo2011_17Networks_N1000.annot.
 
