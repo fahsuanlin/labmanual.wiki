@@ -123,4 +123,15 @@ The HCP resting-state fMRI data was acquired with a temporal resolution of 0.72 
 
 [This script](https://github.com/fahsuanlin/labmanual/blob/master/scripts/fconn_rest_hcp_yeo17netowrk_mc.m) included all calculations.
 
+### connectivity matrices 
+
 Functional connectivity of 17 networks for all subjects in the resting state is [here](https://github.com/fahsuanlin/labmanual/blob/master/scripts/fconn_rest_hcp_yeo17network_aseg_mc.mat). The variable `fconn` is a cell of 1,133 subjects. The first subject's functional connectivity is at `fconn{1}`, which includes the subject's ID (`fconn{1}.subject`), and functional connectivity matrices in 17 network in 4 runs of data (`fconn{1}.fconn)`). Note that the first network is null. All 17 networks are numbered consecutively from 2 to 18 in the 2nd dimension fo `fconn{1}.fconn`. The strength of each functional network is characterized by the average and standard deviation of correlation coefficients of all pairs of time series within the network. For example, `fconn{1}.fconn{1,2}.fconn_z_avg` is the average of Z-scores of all pair-wise correlation coefficients in the 1st network in subject 1 in run 1 of the data. `fconn{1}.fconn{1,2}.fconn_z_std` is the standard deviation of Z-scores of all pair-wise correlation coefficients in the 1st network in subject 1 in run 1 of the data.
+
+Dynamic functional connectivity of 17 networks for all subjects in the resting state is [here](https://github.com/fahsuanlin/labmanual/blob/master/scripts/fconn_rest_hcp_yeo17network_aseg_mc.mat).  The variable `dfconn` is a cell array. Generally, it is `dfconn{_subj_idx_}.fconn{_f_idx_, _t_idx_, _network_idx_}`, where
+
+_subj_idx_: subject index for 1,133 subjects
+_f_idx_: data index; Most subject has 4 runs of fMRI data and thus _f_idx_ =[1, 2, 3, 4]
+_t_idx_: dynamic time seqment index. One time segment for every 30-s interval of data. Between two neighboring segments has an overlapping of 15-s.
+_network_idx_: 2 to 18 for network 1 to 17.
+
+Each cell has `fconn_z_avg` and `fconn_z_std` representing the average and standard deviation of functional connectivity Z-score within the segment.
