@@ -125,9 +125,23 @@ The HCP resting-state fMRI data was acquired with a temporal resolution of 0.72 
 
 ### connectivity matrices 
 
-Functional connectivity of 17 networks for all subjects in the resting state is [here](https://github.com/fahsuanlin/labmanual/blob/master/scripts/fconn_rest_hcp_yeo17network_aseg_mc.mat). The variable `fconn` is a cell of 1,133 subjects. The first subject's functional connectivity is at `fconn{1}`, which includes the subject's ID (`fconn{1}.subject`), and functional connectivity matrices in 17 network in 4 runs of data (`fconn{1}.fconn)`). Note that the first network is null. All 17 networks are numbered consecutively from 2 to 18 in the 2nd dimension fo `fconn{1}.fconn`. The strength of each functional network is characterized by the average and standard deviation of correlation coefficients of all pairs of time series within the network. For example, `fconn{1}.fconn{1,2}.fconn_z_avg` is the average of Z-scores of all pair-wise correlation coefficients in the 1st network in subject 1 in run 1 of the data. `fconn{1}.fconn{1,2}.fconn_z_std` is the standard deviation of Z-scores of all pair-wise correlation coefficients in the 1st network in subject 1 in run 1 of the data.
+- Functional connectivity of 17 networks for all subjects in the resting state is [here](https://drive.google.com/file/d/1Jokq59NbGJDCnenbpUZ1B5Y3HKtgEgi_/view?usp=drive_link). The variable `fconn` is a cell of 1,133 subjects. The first subject's functional connectivity is at `fconn{1}`, which includes the subject's ID (`fconn{1}.subject`), and functional connectivity matrices in 17 network in 4 runs of data (`fconn{1}.fconn)`). Note that the first network is null. All 17 networks are numbered consecutively from 2 to 18 in the 2nd dimension fo `fconn{1}.fconn`. The strength of each functional network is characterized by the average and standard deviation of correlation coefficients of all pairs of time series within the network. For example, `fconn{1}.fconn{1,2}.fconn_z_avg` is the average of Z-scores of all pair-wise correlation coefficients in the 1st network in subject 1 in run 1 of the data. `fconn{1}.fconn{1,2}.fconn_z_std` is the standard deviation of Z-scores of all pair-wise correlation coefficients in the 1st network in subject 1 in run 1 of the data.
 
-Dynamic functional connectivity of 17 networks for all subjects in the resting state is [here](https://github.com/fahsuanlin/labmanual/blob/master/scripts/fconn_rest_hcp_yeo17network_aseg_mc.mat).  The variable `dfconn` is a cell array. Generally, it is `dfconn{_subj_idx_}.fconn{_f_idx_, _t_idx_, _network_idx_}`, where
+- An example of functional connectivity of 17 networks for one subject (100206) for 1 run in the resting state is [here](https://drive.google.com/file/d/1G3XrGoiN1fgUn8ZiVYqoaJssaGytNDyu/view?usp=drive_link). `fconn{1}.fconn{1,network_idx}` includes the funtional connectivity features for this subject in run 1 for all 17 networks, which are indexed from 2 to 18. Fields are:
+
+-- `fconn_corrcoef`: _n_ x _n_ correlation coefficient matrix for a network consisting of _n_ brain coordinates.
+
+-- `fconn_u10`: Top 10 singular vectors of fconn_corrcoef, _n_ x 10 
+
+-- `fconn_s10`: Top 10 singular values of fconn_corrcoef, 10 x 1
+
+-- `fconn_s10_percent`: Percentages for top 10 singular values of fconn_corrcoef, 10 x 1
+
+-- `fconn_z_avg`: average of upper-triangular entries of `fconn_corrcoef` after Fisher's transformation
+
+-- `fconn_z_std`: standard deviation of upper-triangular entries of `fconn_corrcoef` after Fisher's transformation
+
+- Dynamic functional connectivity of 17 networks for all subjects in the resting state is [here](https://drive.google.com/file/d/1VYpx6-6eZ8BHrSDlJY0y4N3hIjpZP6IU/view?usp=drive_link).  The variable `dfconn` is a cell array. Generally, it is `dfconn{_subj_idx_}.fconn{_f_idx_, _t_idx_, _network_idx_}`, where
 
 _subj_idx_: subject index for 1,133 subjects
 
