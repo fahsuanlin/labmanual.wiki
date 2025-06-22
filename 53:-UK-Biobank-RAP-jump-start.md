@@ -141,7 +141,16 @@ Run the docker with data access.
 docker run --gpus all -it \
   -p 8080:6080 \
   --shm-size=40gb \
-  -v /mnt/project/Bulk:/mnt/project/Bulk:ro \
+  -v /mnt/project:/mnt/project:ro \
+  mathworks/matlab-deep-learning:fhlin_freesurfer \
+  -vnc
+```
+
+```
+docker run --gpus all -it \
+  -p 8080:6080 \
+  --shm-size=40gb \
+  -v /project:/mnt/project \
   mathworks/matlab-deep-learning:fhlin_freesurfer \
   -vnc
 ```
