@@ -146,12 +146,10 @@ docker run --gpus all -it \
   -vnc
 ```
 
+Only /mnt is writable. Do any file i/o there and by the end of the session, upload back to UKB RAP:
+
 ```
-docker run --gpus all -it \
-  -p 8080:6080 \
-  --shm-size=40gb \
-  -v /project:/mnt/project \
-  mathworks/matlab-deep-learning:fhlin_freesurfer \
-  -vnc
+dx upload file_to_be_kept
 ```
+
 
