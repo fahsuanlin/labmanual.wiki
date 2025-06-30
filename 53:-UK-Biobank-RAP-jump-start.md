@@ -63,42 +63,35 @@ docker ps -a
 docker commit 87eeb3aa26ba mathworks/matlab-deep-learning:fhlin
 ```
 
-## FreeSurfer installation
+## FSL installation
 
-### Create a Dockerfile to install FreseSurfer
+### Create a Dockerfile to install FSL
 
 - Write a file `Dockerfile` at /root with the following content.
 
 ```
 
-FROM mathworks/matlab-deep-learning:fhlin
+FROM mathworks/matlab-deep-learning:fhlin_freesurfer
 
+# 1) ensure we're root so apt has permission to write under /var/lib/apt
 USER root
-RUN apt-get update && apt-get install -y \
-      tcsh bc libgl1-mesa-glx libglu1-mesa libxmu6 libxi6 libxt6 libxrender1 zlib1g curl && \
-    rm -rf /var/lib/apt/lists/*
 
-WORKDIR /usr/local
-# Use the correct FTP URL and exact filename for FreeSurfer 7.3.2:
-RUN curl -L -o freesurfer-7.3.2.tar.gz \
-     ftp://surfer.nmr.mgh.harvard.edu/pub/dist/freesurfer/7.3.2/freesurfer-Linux-centos7_x86_64-stable-pub-v7.3.2.tar.gz && \
-    tar -xzvf freesurfer-7.3.2.tar.gz && \
-    mv freesurfer-7.3.2 freesurfer && \
-    rm freesurfer-7.3.2.tar.gz
+# 2) install prerequisites
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends \
+      wget bzip2 ca-certificates python3 \
+ && rm -rf /var/lib/apt/lists/*
 
-# Configure environment so every shell (and MATLAB) sees FreeSurfer:
-RUN echo "export FREESURFER_HOME=/usr/local/freesurfer" >> /etc/bash.bashrc && \
-    echo "source \$FREESURFER_HOME/SetUpFreeSurfer.sh"   >> /etc/bash.bashrc && \
-    echo "export PATH=\$FREESURFER_HOME/bin:\$PATH"     >> /etc/bash.bashrc
+# 3) ...now install FSL however you like (NeuroDebian or the official installer)...
 
-USER matlab
-
+# 4) switch back to the non-root user for running MATLAB
+USER ${NB_USER}
 ```
 
 - Install FreeSurfer
 
 ```
-docker build -t mathworks/matlab-deep-learning:fhlin-freesurfer .
+docker build -t matlab-fhlin_freesurfer_fsl-image .
 ```
 
 - Update the docker container with FreeSurfer
@@ -108,7 +101,9 @@ docker ps -a
 
 docker commit 87eeb3aa26ba mathworks/matlab-deep-learning:fhlin_freesufer
 
-docker save mathworks/matlab-deep-learning:fhlin_freesurfer | gzip > /root/matlab_fhlin_freesurfer.tar.gz
+docker commit 3f2ea1b6c9f2 myuser/matlab-fsl:fhlin_freesufer_fsl
+
+docker save -o matlab-fsl-fhlin_freesufer_fsl.tar myuser/matlab-fsl:fhlin_freesufer_fsl
 ```
 
 - Save the updated docker container in the project for future use.
@@ -121,10 +116,6 @@ dx upload matlab_fhlin_freesurfer.tar.gz
 dx upload DockerFile
 ```
 Now `Dockerfile` should be at the project root.
-
-
-
-
 
 
 
