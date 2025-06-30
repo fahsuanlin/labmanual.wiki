@@ -99,8 +99,6 @@ docker build -t matlab-fhlin_freesurfer_fsl-image .
 ```
 docker ps -a
 
-docker commit 87eeb3aa26ba mathworks/matlab-deep-learning:fhlin_freesufer
-
 docker commit 3f2ea1b6c9f2 myuser/matlab-fsl:fhlin_freesufer_fsl
 
 docker save -o matlab-fsl-fhlin_freesufer_fsl.tar myuser/matlab-fsl:fhlin_freesufer_fsl
@@ -108,7 +106,7 @@ docker save -o matlab-fsl-fhlin_freesufer_fsl.tar myuser/matlab-fsl:fhlin_freesu
 
 - Save the updated docker container in the project for future use.
 ```
-dx upload matlab_fhlin_freesurfer.tar.gz
+dx upload matlab-fsl-fhlin_freesufer_fsl.tar
 ```
 
 - Save a copy of `Dockerfile` file to project
@@ -125,15 +123,26 @@ Pull docker container from cloud.
 
 ```
 docker load < /mnt/project/matlab_fhlin_freesurfer.tar.gz
+docker load < /mnt/project/matlab-fsl-fhlin_freesufer_fsl.tar
 ```
 
-Run the docker with data access.
+Run the docker with data access and FreeSufer.
 ```
 docker run --gpus all -it \
   -p 8080:6080 \
   --shm-size=40gb \
   -v /mnt/project:/mnt/project:ro \
-  mathworks/matlab-deep-learning:fhlin_freesurfer \
+  mathworks/matlab-deep-learning:fhlin_freesufer_fsl \
+  -vnc
+```
+
+With FreeSurfer and FSL
+```
+docker run --gpus all -it \
+  -p 8080:6080 \
+  --shm-size=40gb \
+  -v /mnt/project:/mnt/project:ro \
+  myuser/matlab-fsl:fhlin_freesufer_fsl \
   -vnc
 ```
 
