@@ -146,6 +146,15 @@ docker run --gpus all -it \
   -vnc
 ```
 
+With FreeSurfer and FSL (in command line)
+
+```
+docker run --gpus all -it \
+  --shm-size=40gb \
+  -v /mnt/project:/mnt/project:ro \
+  myuser/matlab-fsl:fhlin_freesufer_fsl \
+  matlab -nodesktop -nosplash
+```
 Only /mnt is writable. Do any file i/o there and by the end of the session, upload back to UKB RAP:
 
 ```
