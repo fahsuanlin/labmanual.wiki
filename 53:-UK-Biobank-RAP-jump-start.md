@@ -191,6 +191,8 @@ All files created/edited at /mnt/project will be at /root/matlab_project.
 Then start Matlab.
 
 -- now start matlab inside the docker image
-matlab -nodesktop -nosplash
 
+```
+matlab -nodesktop -nosplash
+```
 
