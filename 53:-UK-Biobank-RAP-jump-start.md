@@ -119,14 +119,15 @@ Now `Dockerfile` should be at the project root.
 
 ## Run with data and FreeSurfer
 
-Pull docker container from cloud.
+### Pull docker container from cloud.
 
 ```
 docker load < /mnt/project/matlab_fhlin_freesurfer.tar.gz
+
 docker load < /mnt/project/matlab-fsl-fhlin_freesufer_fsl.tar
 ```
 
-Run the docker with data access and FreeSufer.
+### Run the docker with data access and FreeSufer.
 ```
 docker run --gpus all -it \
   -p 8080:6080 \
@@ -136,7 +137,7 @@ docker run --gpus all -it \
   -vnc
 ```
 
-With FreeSurfer and FSL
+### With FreeSurfer and FSL
 ```
 docker run --gpus all -it \
   -p 8080:6080 \
@@ -146,10 +147,7 @@ docker run --gpus all -it \
   -vnc
 ```
 
-With FreeSurfer and FSL (in command line)
-
-
-
+### With FreeSurfer and FSL (in command line)
 
 ```
 docker run --gpus all -it \
@@ -164,16 +162,15 @@ Only /mnt is writable. Do any file i/o there and by the end of the session, uplo
 dx upload file_to_be_kept
 ```
 
+### With FreeSurfer and FSL (in command line with persistent file I/O)
 
-With FreeSurfer and FSL (in command line with persistent file I/O)
-
--- create a folder to write
+- create a folder to write
 ```
 mkdir -p /root/matlab_project
 chmod 777 /root/matlab_project
 ```
 
--- start docker image
+- start docker image
 ```
 docker stop matlab-server 2>/dev/null && docker rm matlab-server 2>/dev/null
 
@@ -190,7 +187,7 @@ All files created/edited at /mnt/project will be at /root/matlab_project.
 
 Then start Matlab.
 
--- now start matlab inside the docker image
+- now start matlab inside the docker image
 
 ```
 matlab -nodesktop -nosplash
