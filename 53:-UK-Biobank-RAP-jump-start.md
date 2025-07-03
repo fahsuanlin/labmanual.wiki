@@ -148,6 +148,9 @@ docker run --gpus all -it \
 
 With FreeSurfer and FSL (in command line)
 
+
+
+
 ```
 docker run --gpus all -it \
   --shm-size=40gb \
@@ -160,5 +163,34 @@ Only /mnt is writable. Do any file i/o there and by the end of the session, uplo
 ```
 dx upload file_to_be_kept
 ```
+
+
+With FreeSurfer and FSL (in command line with persistent file I/O)
+
+-- create a folder to write
+```
+mkdir -p /root/matlab_project
+chmod 777 /root/matlab_project
+```
+
+-- start docker image
+```
+docker stop matlab-server 2>/dev/null && docker rm matlab-server 2>/dev/null
+
+docker run --rm -it \
+  --name matlab-server \
+  --gpus all \
+  --shm-size=40gb \
+  -v /root/matlab_project:/mnt/project \
+  myuser/matlab-fsl:fhlin_freesufer_fsl \
+  bash
+```
+
+All files created/edited at /mnt/project will be at /root/matlab_project. 
+
+Then start Matlab.
+
+-- now start matlab inside the docker image
+matlab -nodesktop -nosplash
 
 
