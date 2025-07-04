@@ -179,6 +179,7 @@ docker run --rm -it \
   --gpus all \
   --shm-size=40gb \
   -v /root/matlab_project:/mnt/project \
+  -v /mnt/project:/mnt/project \
   myuser/matlab-fsl:fhlin_freesufer_fsl \
   bash
 ```
