@@ -211,6 +211,7 @@ Then start Matlab.
 apt-get update
 apt-get install -y vim-tiny
 
+cp /mnt/project/scripts/fs_license.txt /usr/local/freesurfer/.license
 
 setenv FREESURFER_HOME /usr/local/freesurfer
 
