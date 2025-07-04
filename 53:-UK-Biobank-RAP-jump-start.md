@@ -204,9 +204,14 @@ All files created/edited at /mnt/project will be at /root/matlab_project.
 
 Then start Matlab.
 
-- now start matlab inside the docker image
+- now start matlab inside the docker image (vi may be installed...)
 
 ```
+
+apt-get update
+apt-get install -y vim-tiny
+
+
 setenv FREESURFER_HOME /usr/local/freesurfer
 
 source $FREESURFER_HOME/SetUpFreeSurfer.csh
