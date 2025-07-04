@@ -127,7 +127,7 @@ docker load < /mnt/project/matlab_fhlin_freesurfer.tar.gz
 docker load < /mnt/project/matlab-fsl-fhlin_freesufer_fsl.tar
 ```
 
-### Run the docker with data access and FreeSufer.
+### Run with data access and FreeSufer.
 ```
 docker run --gpus all -it \
   -p 8080:6080 \
@@ -137,7 +137,7 @@ docker run --gpus all -it \
   -vnc
 ```
 
-### With FreeSurfer and FSL
+### Run with data access, FreeSurfer, and FSL
 ```
 docker run --gpus all -it \
   -p 8080:6080 \
@@ -147,7 +147,7 @@ docker run --gpus all -it \
   -vnc
 ```
 
-### With FreeSurfer and FSL (in command line)
+### Run with data access, FreeSurfer, and FSL (in command line)
 
 ```
 docker run --gpus all -it \
@@ -162,7 +162,7 @@ Only /mnt is writable. Do any file i/o there and by the end of the session, uplo
 dx upload file_to_be_kept
 ```
 
-### With FreeSurfer and FSL (in command line with persistent file I/O)
+### Run with data access, freeSurfer, and FSL (in command line with persistent file I/O)
 
 - create a folder to write. This folder `matlab_project` will be accessible for read/write at your ttyd session.
 ```
