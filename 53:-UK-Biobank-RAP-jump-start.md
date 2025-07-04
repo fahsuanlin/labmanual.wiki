@@ -185,6 +185,21 @@ docker run --rm -it \
   bash
 ```
 
+Alternatively, this command start the docker image with tcsh shell:
+```
+docker run --rm -it \
+  --name matlab-server \
+  --gpus all \
+  --shm-size=40gb \
+  --user root \
+  -v /root/matlab_project:/mnt/matlab_project \
+  -v /mnt/project:/mnt/project \
+  myuser/matlab-fsl:fhlin_freesufer_fsl \
+  bash -c "apt-get update && \
+           apt-get install -y tcsh tcl && \
+           exec tcsh"
+```
+
 All files created/edited at /mnt/project will be at /root/matlab_project. 
 
 Then start Matlab.
@@ -192,6 +207,10 @@ Then start Matlab.
 - now start matlab inside the docker image
 
 ```
+setenv FREESURFER_HOME /usr/local/freesurfer
+
+source $FREESURFER_HOME/SetUpFreeSurfer.csh
+
 cd /mnt/project
 
 matlab -nodesktop -nosplash
