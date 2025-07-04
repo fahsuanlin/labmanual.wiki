@@ -164,7 +164,7 @@ dx upload file_to_be_kept
 
 ### With FreeSurfer and FSL (in command line with persistent file I/O)
 
-- create a folder to write
+- create a folder to write. This folder `matlab_project` will be accessible for read/write at your ttyd session.
 ```
 mkdir -p /root/matlab_project
 chmod 777 /root/matlab_project
@@ -190,6 +190,8 @@ Then start Matlab.
 - now start matlab inside the docker image
 
 ```
+cd /mnt/project
+
 matlab -nodesktop -nosplash
 ```
 
