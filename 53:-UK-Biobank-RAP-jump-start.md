@@ -207,14 +207,29 @@ Then start Matlab.
 - now start matlab inside the docker image (vi may be installed...)
 
 ```
-
+#install vi
 apt-get update
 apt-get install -y vim-tiny
 
+
+#install for motion correction routine
+# 1. Remove any existing universe-related lines
+sed -i '/universe/ d' /etc/apt/sources.list
+
+# 2. Re-add exactly the three needed entries (replace 'focal' if your CODENAME is different)
+cat <<EOF >> /etc/apt/sources.list
+deb http://archive.ubuntu.com/ubuntu focal universe
+deb http://archive.ubuntu.com/ubuntu focal-updates universe
+deb http://security.ubuntu.com/ubuntu focal-security universe
+EOF
+
+# 3. Update & install
+apt-get update
+apt-get install -y --no-install-recommends libxp6 tcsh tcl
+
+#freesurfer setup
 cp /mnt/project/scripts/fs_license.txt /usr/local/freesurfer/.license
-
 setenv FREESURFER_HOME /usr/local/freesurfer
-
 source $FREESURFER_HOME/SetUpFreeSurfer.csh
 
 cd /mnt/project
