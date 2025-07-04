@@ -213,19 +213,24 @@ apt-get install -y vim-tiny
 
 
 #install for motion correction routine
-# 1. Remove any existing universe-related lines
-sed -i '/universe/ d' /etc/apt/sources.list
+# Enter a root shell in your running container
+docker exec -it --user root matlab-server bash
 
-# 2. Re-add exactly the three needed entries (replace 'focal' if your CODENAME is different)
-cat <<EOF >> /etc/apt/sources.list
-deb http://archive.ubuntu.com/ubuntu focal universe
-deb http://archive.ubuntu.com/ubuntu focal-updates universe
-deb http://security.ubuntu.com/ubuntu focal-security universe
-EOF
-
-# 3. Update & install
+# 1. Install support for PPAs and update
 apt-get update
-apt-get install -y --no-install-recommends libxp6 tcsh tcl
+apt-get install -y --no-install-recommends software-properties-common
+
+# 2. Add the PPA, update, and install libxp6
+add-apt-repository -y ppa:zeehio/libxp     \
+  && apt-get update                       \
+  && apt-get install -y libxp6            \
+  && rm -rf /var/lib/apt/lists/*
+
+# 3. Verify the library is in place
+ldconfig -p | grep libXp
+
+
+
 
 #freesurfer setup
 cp /mnt/project/scripts/fs_license.txt /usr/local/freesurfer/.license
