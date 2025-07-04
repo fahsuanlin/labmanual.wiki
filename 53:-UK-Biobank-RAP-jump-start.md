@@ -180,6 +180,7 @@ docker run --rm -it \
   --shm-size=40gb \
   -v /root/matlab_project:/mnt/matlab_project \
   -v /mnt/project:/mnt/project \
+  --user root\
   myuser/matlab-fsl:fhlin_freesufer_fsl \
   bash
 ```
