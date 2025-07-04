@@ -141,7 +141,7 @@ The HCP resting-state fMRI data was acquired with a temporal resolution of 0.72 
 
 -- `fconn_z_std`: standard deviation of upper-triangular entries of `fconn_corrcoef` after Fisher's transformation
 
-- **Data R3:** More complete functional connectivity of 17 networks for all subjects and all runs in the resting state is [here](https://drive.google.com/file/d/1VYpx6-6eZ8BHrSDlJY0y4N3hIjpZP6IU/view?usp=sharing). `fconn{subj_idx}.fconn{run_idx,network_idx}` includes the functional connectivity features for subject _subj_idx_ in run _run_idx_ for all 17 networks, which are indexed from 2 to 18. Fields are:
+- **Data R3:** More complete functional connectivity of 17 networks for all subjects and all runs in the resting state is [here](https://drive.google.com/file/d/1YPx6PTPHa0xK9a5-tIWzNNd-AGa8MeFB/view?usp=sharing). `fconn{subj_idx}.fconn{run_idx,network_idx}` includes the functional connectivity features for subject _subj_idx_ in run _run_idx_ for all 17 networks, which are indexed from 2 to 18. Fields are:
 
 -- `fconn_u10`: Top 10 singular vectors of fconn_corrcoef, _n_ x 10 
 
