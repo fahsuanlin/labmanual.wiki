@@ -192,20 +192,19 @@ docker run --rm -it \
   --gpus all \
   --shm-size=40gb \
   --user root \
+  --tmpfs /var/lib/apt/lists:rw \
+  --tmpfs /var/cache/apt/archives:rw \
   -v /root/matlab_project:/mnt/matlab_project \
   -v /mnt/project:/mnt/project \
   myuser/matlab-fsl:fhlin_freesufer_fsl \
   bash -c "\
-    mkdir -p /var/lib/apt/lists/partial && \
-    chmod 755 /var/lib/apt/lists /var/lib/apt/lists/partial && \
-    apt-get clean && \
     apt-get update && \
     apt-get install -y --no-install-recommends \
-      dash wget ca-certificates tcsh tcl libxpm4 libpng16-16 vim-tiny && \
-    ln -sf /usr/bin/dash /bin/sh && \
-    ln -sf /usr/lib/x86_64-linux-gnu/libXpm.so.4.11.0 /usr/lib/x86_64-linux-gnu/libXp.so.6 && \
-    ln -sf /usr/lib/x86_64-linux-gnu/libpng16.so.16 /lib/x86_64-linux-gnu/libpng12.so.0 && \
-    exec tcsh"
+      python2 python2-minimal nano \
+      libpng16-16 libx11-6 libxpm4 && \
+    ln -sf /usr/bin/python2 /usr/bin/python && \
+    exec bash"
+
 
 ```
 
