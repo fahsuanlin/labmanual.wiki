@@ -170,7 +170,8 @@ mkdir -p /root/matlab_project
 chmod 777 /root/matlab_project
 ```
 
-- start docker image
+- start docker image 
+
 ```
 docker stop matlab-server 2>/dev/null && docker rm matlab-server 2>/dev/null
 
@@ -184,6 +185,8 @@ docker run --rm -it \
   myuser/matlab-fsl:fhlin_freesufer_fsl \
   bash
 ```
+
+
 
 Alternatively, this command start the docker image with tcsh shell (and libraries needed for afni):
 ```
