@@ -9,7 +9,7 @@ dx run ttyd --instance-type mem2_ssd1_gpu_x16
 ```
 <details>
 
-<summary> **Matlab installation** </summary>
+<summary> Matlab installation </summary>
 
 ## Matlab installation
 
@@ -58,6 +58,10 @@ addpath(genpath(fullfile(toolboxRoot,'fhlin_toolbox-master')));
 savepath;
 ```
 
+<details>
+
+<summary> save docker container </summary>
+
 ### Save docker container
 
 - find active docker image
@@ -70,7 +74,11 @@ docker ps -a
 ```
 docker commit 87eeb3aa26ba mathworks/matlab-deep-learning:fhlin
 ```
+</details>
 
+<details>
+
+<summary> FSL installation </summary>
 ## FSL installation
 
 ### Create a Dockerfile to install FSL
@@ -123,7 +131,7 @@ dx upload DockerFile
 ```
 Now `Dockerfile` should be at the project root.
 
-
+</details>
 
 ## Run with data and FreeSurfer
 
