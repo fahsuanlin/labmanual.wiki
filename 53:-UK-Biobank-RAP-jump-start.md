@@ -9,7 +9,7 @@ dx run ttyd --instance-type mem2_ssd1_gpu_x16
 ```
 <details>
 
-<summary> ## Matlab installation </summary>
+## Matlab installation
 
 
 
@@ -33,7 +33,7 @@ docker run --gpus all -it \
 
 ```
 
-<details>
+</details>
 
 ### Install toolbox from Github (fhlin_toolbox)
 
