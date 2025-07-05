@@ -185,7 +185,7 @@ docker run --rm -it \
   bash
 ```
 
-Alternatively, this command start the docker image with tcsh shell:
+Alternatively, this command start the docker image with tcsh shell (and libraries needed for afni):
 ```
 docker run --rm -it \
   --name matlab-server \
@@ -195,9 +195,18 @@ docker run --rm -it \
   -v /root/matlab_project:/mnt/matlab_project \
   -v /mnt/project:/mnt/project \
   myuser/matlab-fsl:fhlin_freesufer_fsl \
-  bash -c "apt-get update && \
-           apt-get install -y tcsh tcl && \
-           exec tcsh"
+  bash -c "\
+    mkdir -p /var/lib/apt/lists/partial && \
+    chmod 755 /var/lib/apt/lists /var/lib/apt/lists/partial && \
+    apt-get clean && \
+    apt-get update && \
+    apt-get install -y --no-install-recommends \
+      dash wget ca-certificates tcsh tcl libxpm4 libpng16-16 vim-tiny && \
+    ln -sf /usr/bin/dash /bin/sh && \
+    ln -sf /usr/lib/x86_64-linux-gnu/libXpm.so.4.11.0 /usr/lib/x86_64-linux-gnu/libXp.so.6 && \
+    ln -sf /usr/lib/x86_64-linux-gnu/libpng16.so.16 /lib/x86_64-linux-gnu/libpng12.so.0 && \
+    exec tcsh"
+
 ```
 
 All files created/edited at /mnt/project will be at /root/matlab_project. 
@@ -210,26 +219,6 @@ Then start Matlab.
 #install vi
 apt-get update
 apt-get install -y vim-tiny
-
-
-#install for motion correction routine
-# Enter a root shell in your running container
-docker exec -it --user root matlab-server bash
-
-# 1. Install support for PPAs and update
-apt-get update
-apt-get install -y --no-install-recommends software-properties-common
-
-# 2. Add the PPA, update, and install libxp6
-add-apt-repository -y ppa:zeehio/libxp     \
-  && apt-get update                       \
-  && apt-get install -y libxp6            \
-  && rm -rf /var/lib/apt/lists/*
-
-# 3. Verify the library is in place
-ldconfig -p | grep libXp
-
-
 
 
 #freesurfer setup
