@@ -238,6 +238,14 @@ docker run --rm -it \
 
 All files created/edited at /mnt/project will be at /root/matlab_project. 
 
+**Tips**: test the existence of libraries for afni:
+
+```
+ldconfig -p | grep libXp
+ldconfig -p | grep libpng12
+```
+Results should not be empty if libraries are properly installed.
+
 - Start matlab inside the docker image (vi may be installed...)
 
 ```
