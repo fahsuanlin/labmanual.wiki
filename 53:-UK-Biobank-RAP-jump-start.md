@@ -255,22 +255,20 @@ Results should not be empty if libraries are properly installed.
 - Start matlab inside the docker image (vi may be installed...)
 
 ```
-#install vi
+#install fsl
 apt-get update
-apt-get install -y vim-tiny
-
-#tclsh
-apt-get install -y --no-install-recommends tcl tcl8.6 tcl8.6-dev
-# Create a symlink so scripts calling `tclsh` find the interpreter:
-ln -sf /usr/bin/tclsh8.6 /usr/bin/tclsh
+apt-get install -y --no-install-recommends fsl-core
 
 #freesurfer setup
 cp /mnt/project/scripts/fs_license.txt /usr/local/freesurfer/.license
 
+setenv FSLDIR /usr/share/fsl
+source $FSLDIR/5.0/etc/fslconf/fsl.csh
+
 setenv FREESURFER_HOME /usr/local/freesurfer
 source $FREESURFER_HOME/SetUpFreeSurfer.csh
 
-cd /mnt/project
+cd /mnt/matlab_project
 
 matlab -nodesktop -nosplash
 ```
