@@ -215,28 +215,7 @@ docker run --rm -it \
 
 
 
-Start the docker image with libraries needed for afni and vi:
-
-```
-docker run --rm -it \
-  --name matlab-server \
-  --gpus all \
-  --shm-size=40gb \
-  --user root \
-  --tmpfs /var/lib/apt/lists:rw \
-  --tmpfs /var/cache/apt/archives:rw \
-  -v /root/matlab_project:/mnt/matlab_project \
-  -v /mnt/project:/mnt/project \
-  myuser/matlab-fsl:fhlin_freesufer_fsl \
-  bash -c "\
-    apt-get update && \
-    apt-get install -y --no-install-recommends \
-      python2 python2-minimal nano \
-      libpng16-16 libx11-6 libxpm4 && \
-    ln -sf /usr/bin/python2 /usr/bin/python && \
-    exec tcsh"
-
-```
+Start the docker image in tcsh with libraries needed for afni and vi:
 
 ```
 docker run --rm -it   --name matlab-server   --gpus all   --shm-size=40gb   -v /root/matlab_project:/mnt/matlab_project   -v /mnt/project:/mnt/project  --user root  myuser/matlab-fsl-full:20250705 tcsh
