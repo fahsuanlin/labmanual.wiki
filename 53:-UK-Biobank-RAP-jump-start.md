@@ -138,7 +138,7 @@ Now `Dockerfile` should be at the project root.
 
 </details>
 
-## Run with data and FreeSurfer
+## Run with data and FreeSurfer/FSL
 
 ### Pull docker container from cloud.
 
