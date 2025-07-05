@@ -213,9 +213,7 @@ docker run --rm -it \
 
 All files created/edited at /mnt/project will be at /root/matlab_project. 
 
-Then start Matlab.
-
-- now start matlab inside the docker image (vi may be installed...)
+- Start matlab inside the docker image (vi may be installed...)
 
 ```
 #install vi
