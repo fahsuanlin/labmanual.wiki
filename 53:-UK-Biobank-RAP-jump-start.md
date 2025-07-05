@@ -245,6 +245,10 @@ All files created/edited at /mnt/project will be at /root/matlab_project.
 apt-get update
 apt-get install -y vim-tiny
 
+#tclsh
+apt-get install -y --no-install-recommends tcl tcl8.6 tcl8.6-dev
+# Create a symlink so scripts calling `tclsh` find the interpreter:
+ln -sf /usr/bin/tclsh8.6 /usr/bin/tclsh
 
 #freesurfer setup
 cp /mnt/project/scripts/fs_license.txt /usr/local/freesurfer/.license
