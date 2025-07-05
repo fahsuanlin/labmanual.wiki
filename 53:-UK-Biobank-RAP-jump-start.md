@@ -211,6 +211,28 @@ docker run --rm -it \
 
 ```
 
+
+```
+docker run --rm -it \
+  --name matlab-server \
+  --gpus all \
+  --shm-size=40gb \
+  --user root \
+  --tmpfs /var/lib/apt/lists:rw \
+  --tmpfs /var/cache/apt/archives:rw \
+  -v /root/matlab_project:/mnt/matlab_project \
+  -v /mnt/project:/mnt/project \
+  myuser/matlab-fsl:fhlin_freesufer_fsl \
+  bash -c "\
+    apt-get update && \
+    apt-get install -y --no-install-recommends \
+      python2 python2-minimal nano \
+      libpng16-16 libx11-6 libxpm4 && \
+    ln -sf /usr/bin/python2 /usr/bin/python && \
+    exec bash"
+
+```
+
 All files created/edited at /mnt/project will be at /root/matlab_project. 
 
 - Start matlab inside the docker image (vi may be installed...)
