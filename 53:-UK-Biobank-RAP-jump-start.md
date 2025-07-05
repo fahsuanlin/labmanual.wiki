@@ -262,9 +262,8 @@ apt-get install -y --no-install-recommends fsl-core
 #freesurfer setup
 cp /mnt/project/scripts/fs_license.txt /usr/local/freesurfer/.license
 
-setenv FSLDIR /usr/share/fsl
-source $FSLDIR/5.0/etc/fslconf/fsl.csh
-
+setenv FSL_DIR /usr/share/fsl/5.0
+source $FSL_DIR/etc/fslconf/fsl.csh
 setenv FREESURFER_HOME /usr/local/freesurfer
 source $FREESURFER_HOME/SetUpFreeSurfer.csh
 
