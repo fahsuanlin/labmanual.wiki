@@ -7,8 +7,13 @@ dx login
 
 dx run ttyd --instance-type mem2_ssd1_gpu_x16
 ```
+<details>
 
-## Matlab
+<summary>
+## Matlab installation
+</summary>
+
+
 
 [UKB-RAP page](https://community.ukbiobank.ac.uk/hc/en-gb/articles/24999460813597-Working-with-MATLAB) for using Matlab.
 
@@ -29,6 +34,9 @@ docker run --gpus all -it \
   -vnc
 
 ```
+
+<details>
+
 ### Install toolbox from Github (fhlin_toolbox)
 
 Create a file at, for example, /root/
