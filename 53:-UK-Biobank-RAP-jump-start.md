@@ -232,7 +232,7 @@ docker run --rm -it \
       python2 python2-minimal nano \
       libpng16-16 libx11-6 libxpm4 && \
     ln -sf /usr/bin/python2 /usr/bin/python && \
-    exec bash"
+    exec tcsh"
 
 ```
 
@@ -248,8 +248,6 @@ apt-get install -y vim-tiny
 
 #freesurfer setup
 cp /mnt/project/scripts/fs_license.txt /usr/local/freesurfer/.license
-
-tcsh
 
 setenv FREESURFER_HOME /usr/local/freesurfer
 source $FREESURFER_HOME/SetUpFreeSurfer.csh
