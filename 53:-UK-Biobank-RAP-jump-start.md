@@ -37,6 +37,10 @@ docker run --gpus all -it \
 
 </details>
 
+<details>
+
+<summary> toolbox installation </summary>
+
 ### Install toolbox from Github (fhlin_toolbox)
 
 Create a file at, for example, /root/
@@ -57,6 +61,7 @@ delete(zipFile);
 addpath(genpath(fullfile(toolboxRoot,'fhlin_toolbox-master')));
 savepath;
 ```
+</details>
 
 <details>
 
