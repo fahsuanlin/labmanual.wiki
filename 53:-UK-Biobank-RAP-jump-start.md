@@ -9,9 +9,7 @@ dx run ttyd --instance-type mem2_ssd1_gpu_x16
 ```
 <details>
 
-<summary>
-## Matlab installation
-<summary>
+<summary> ## Matlab installation </summary>
 
 
 
