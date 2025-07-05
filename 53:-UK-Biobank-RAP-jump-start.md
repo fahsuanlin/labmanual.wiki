@@ -238,6 +238,10 @@ docker run --rm -it \
 
 ```
 
+```
+docker run --rm -it   --name matlab-server   --gpus all   --shm-size=40gb   -v /root/matlab_project:/mnt/matlab_project   -v /mnt/project:/mnt/project  --user root  myuser/matlab-fsl-full:20250705 tcsh
+```
+
 All files created/edited at /mnt/project will be at /root/matlab_project. 
 
 **Tips**: test the existence of libraries for afni:
