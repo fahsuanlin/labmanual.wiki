@@ -187,10 +187,15 @@ dx upload file_to_be_kept
 
 ### Run with data access, freeSurfer, and FSL (in command line with persistent file I/O)
 
-- create a folder to write. This folder `matlab_project` will be accessible for read/write at your ttyd session.
+- create a folder to write. This folder `matlab_project` will be accessible for read/write at your ttyd session. Also change the UKB RAP folder to 'scripts' and download all scripts via 'dx' commands.
 ```
 mkdir -p /root/matlab_project
 chmod 777 /root/matlab_project
+
+cd /root/matlab_project/
+dx cd scripts
+dx download *
+
 ```
 
 
