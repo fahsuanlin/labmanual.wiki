@@ -222,6 +222,8 @@ Start the docker image in tcsh with libraries needed for afni and vi:
 
 ```
 docker run --rm -it   --name matlab-server   --gpus all   --shm-size=40gb   -v /root/matlab_project:/mnt/matlab_project   -v /mnt/project:/mnt/project  --user root  myuser/matlab-fsl-full:20250705 tcsh
+
+docker run --rm -it   --name matlab-server   --gpus all   --shm-size=40gb   -v /root/matlab_project:/mnt/matlab_project   -v /mnt/project:/mnt/project  --user root  myorg/my-fsl:latest tcsh
 ```
 
 All files created/edited at /mnt/project will be at /root/matlab_project. 
