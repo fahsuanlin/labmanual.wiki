@@ -143,8 +143,6 @@ Now `Dockerfile` should be at the project root.
 ### Pull docker container from cloud.
 
 ```
-docker load < /mnt/project/matlab_fhlin_freesurfer.tar.gz
-
 docker load < /mnt/project/matlab-fsl-fhlin_freesufer_fsl.tar
 
 docker load < /mnt/project/matlab-fsl-full-20250705.tar
