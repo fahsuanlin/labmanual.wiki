@@ -234,10 +234,6 @@ Results should not be empty if libraries are properly installed.
 - Start matlab inside the docker image (vi may be installed...)
 
 ```
-#install fsl
-apt-get update
-apt-get install -y --no-install-recommends fsl-core
-
 #freesurfer setup
 cp /mnt/project/scripts/fs_license.txt /usr/local/freesurfer/.license
 
@@ -245,6 +241,9 @@ setenv FSL_DIR /usr/share/fsl/5.0
 source $FSL_DIR/etc/fslconf/fsl.csh
 setenv FREESURFER_HOME /usr/local/freesurfer
 source $FREESURFER_HOME/SetUpFreeSurfer.csh
+
+setenv LD_LIBRARY_PATH /usr/lib/fsl/5.0:$LD_LIBRARY_PATH
+
 
 cd /mnt/matlab_project
 
