@@ -146,6 +146,8 @@ Now `Dockerfile` should be at the project root.
 docker load < /mnt/project/matlab-fsl-fhlin_freesufer_fsl.tar
 
 docker load < /mnt/project/matlab-fsl-full-20250705.tar
+
+docker load < /mnt/project/my-fsl-image.tar
 ```
 
 ### Run with data access and FreeSufer.
