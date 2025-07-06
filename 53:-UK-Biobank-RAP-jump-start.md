@@ -244,12 +244,12 @@ python3 fslinstaller.py --dest /usr/local/fsl
 #freesurfer setup
 cp /mnt/project/scripts/fs_license.txt /usr/local/freesurfer/.license
 
-setenv FSL_DIR /usr/share/fsl
+setenv FSL_DIR /usr/local/fsl
 source $FSL_DIR/etc/fslconf/fsl.csh
 setenv FREESURFER_HOME /usr/local/freesurfer
 source $FREESURFER_HOME/SetUpFreeSurfer.csh
 
-setenv LD_LIBRARY_PATH /usr/lib/fsl/5.0:$LD_LIBRARY_PATH
+setenv LD_LIBRARY_PATH /usr/lcoal/fsl/lib/:$LD_LIBRARY_PATH
 
 
 cd /mnt/matlab_project
