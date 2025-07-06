@@ -245,6 +245,14 @@ Results should not be empty if libraries are properly installed.
 wget https://fsl.fmrib.ox.ac.uk/fsldownloads/fslinstaller.py
 python3 fslinstaller.py --dest /usr/local/fsl
 
+#install python2 (for freesurfer)
+sudo apt-get update
+sudo apt-get install -y python2-minimal
+
+rm /usr/local/fsl/bin/python
+ln -s /usr/bin/python2 /usr/local/fsl/bin/python
+
+
 #freesurfer setup
 cp /mnt/project/scripts/fs_license.txt /usr/local/freesurfer/.license
 
