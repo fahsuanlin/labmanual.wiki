@@ -234,13 +234,17 @@ ldconfig -p | grep libpng12
 ```
 Results should not be empty if libraries are properly installed.
 
-- Start matlab inside the docker image (vi may be installed...)
+- Start matlab inside the docker image
 
 ```
+#install fsl??
+wget https://fsl.fmrib.ox.ac.uk/fsldownloads/fslinstaller.py
+python3 fslinstaller.py --dest /usr/local/fsl
+
 #freesurfer setup
 cp /mnt/project/scripts/fs_license.txt /usr/local/freesurfer/.license
 
-setenv FSL_DIR /usr/share/fsl/5.0
+setenv FSL_DIR /usr/share/fsl
 source $FSL_DIR/etc/fslconf/fsl.csh
 setenv FREESURFER_HOME /usr/local/freesurfer
 source $FREESURFER_HOME/SetUpFreeSurfer.csh
