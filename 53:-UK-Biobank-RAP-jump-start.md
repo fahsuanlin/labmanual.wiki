@@ -242,15 +242,8 @@ Results should not be empty if libraries are properly installed.
 
 ```
 #install fsl??
-wget https://fsl.fmrib.ox.ac.uk/fsldownloads/fslinstaller.py
-python3 fslinstaller.py --dest /usr/local/fsl
-
-#install python2 (for freesurfer)
-sudo apt-get update
-sudo apt-get install -y python2-minimal
-
-rm /usr/local/fsl/bin/python
-ln -s /usr/bin/python2 /usr/local/fsl/bin/python
+#wget https://fsl.fmrib.ox.ac.uk/fsldownloads/fslinstaller.py
+#python3 fslinstaller.py --dest /usr/local/fsl
 
 
 #freesurfer setup
@@ -262,6 +255,14 @@ setenv FREESURFER_HOME /usr/local/freesurfer
 source $FREESURFER_HOME/SetUpFreeSurfer.csh
 
 setenv LD_LIBRARY_PATH /usr/lcoal/fsl/lib/:$LD_LIBRARY_PATH
+
+
+#install python2 (for freesurfer)
+sudo apt-get update
+sudo apt-get install -y python2-minimal
+
+rm /usr/local/fsl/bin/python
+ln -s /usr/bin/python2 /usr/local/fsl/bin/python
 
 
 cd /mnt/matlab_project
