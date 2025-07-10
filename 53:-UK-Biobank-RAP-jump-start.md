@@ -200,7 +200,7 @@ git clone https://github.com/fahsuanlin/fhlin_toolbox.git
 
 
 dx cd scripts
-dx download *
+dx download '*'
 
 ```
 
