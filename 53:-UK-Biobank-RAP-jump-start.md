@@ -193,6 +193,12 @@ mkdir -p /root/matlab_project
 chmod 777 /root/matlab_project
 
 cd /root/matlab_project/
+
+mkdir toolbox
+cd toolbox
+git clone https://github.com/fahsuanlin/fhlin_toolbox.git
+
+
 dx cd scripts
 dx download *
 
