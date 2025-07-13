@@ -180,6 +180,8 @@ docker run --gpus all -it \
 
 ### Run with data access, FreeSurfer, and FSL (in command line)
 
+<details><summary> </summary>
+
 ```
 docker run --gpus all -it \
   --shm-size=40gb \
@@ -192,6 +194,8 @@ Only /mnt is writable. Do any file i/o there and by the end of the session, uplo
 ```
 dx upload file_to_be_kept
 ```
+
+</details>
 
 ### Run with data access, freeSurfer, and FSL (in command line with persistent file I/O)
 
