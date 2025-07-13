@@ -151,6 +151,9 @@ docker load < /mnt/project/my-fsl-image.tar
 ```
 
 ### Run with data access and FreeSufer.
+
+<details><summary> </summary>
+
 ```
 docker run --gpus all -it \
   -p 8080:6080 \
@@ -159,8 +162,11 @@ docker run --gpus all -it \
   mathworks/matlab-deep-learning:fhlin_freesufer_fsl \
   -vnc
 ```
+</details>
 
 ### Run with data access, FreeSurfer, and FSL
+
+<details><summary> </summary>
 ```
 docker run --gpus all -it \
   -p 8080:6080 \
@@ -169,6 +175,8 @@ docker run --gpus all -it \
   myuser/matlab-fsl:fhlin_freesufer_fsl \
   -vnc
 ```
+
+</details>
 
 ### Run with data access, FreeSurfer, and FSL (in command line)
 
