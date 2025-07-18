@@ -172,7 +172,7 @@ _network_idx_: 2 to 18 for network 1 to 17.
 
 Each cell has `fconn_z_avg` and `fconn_z_std` representing the average and standard deviation of functional connectivity Z-score within the segment.
 
-- **Data R5:** functional connectivity among 300 brain regions in both hemispheres for all subjects and all runs in the resting state is [here](). This parcellation was defined by [Schaefer A. et. al. Cereb. Cortex 28, 3095–3114 (2018)](https://academic.oup.com/cercor/article/28/9/3095/3978804). The parcellation annotation labels for fsaverage in FreeSurfer is published [here](https://github.com/ThomasYeoLab/CBIG.git). `fconn{subj_idx}.fconn{run_idx}` includes the functional connectivity features for subject _subj_idx_ in run _run_idx_ . Fields are:
+- **Data R5:** functional connectivity among 300 brain regions in both hemispheres for all subjects and all runs in the resting state is [here](https://drive.google.com/file/d/1p2e7U3O7dDzfYGhZSUOkN7Tv1RcTLYRU/view?usp=sharing). This parcellation was defined by [Schaefer A. et. al. Cereb. Cortex 28, 3095–3114 (2018)](https://academic.oup.com/cercor/article/28/9/3095/3978804). The parcellation annotation labels for fsaverage in FreeSurfer is published [here](https://github.com/ThomasYeoLab/CBIG.git). `fconn{subj_idx}.fconn{run_idx}` includes the functional connectivity features for subject _subj_idx_ in run _run_idx_ . Fields are:
 
 
 -- `data`: a 300 x 300 correlation coefficient matrix between all pairs of regions 
