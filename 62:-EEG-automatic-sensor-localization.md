@@ -21,7 +21,7 @@ In this script, a variable `sensor` with field named `coords` must be provided i
   sensor.coords(3,:): coordinates for RPA
   sensor.coords(4,:): coordinates for Inion
 
-Successful localization will show the electrodes and arcs over the scalp in electrode localization.
+Successful localization will show the electrodes and arcs over the scalp in electrode localization. The coordinates and names of electrodes and four landmarks will be stored in variables `p` and `labels`, respectively. Both will be saved in a matlab mat file (eeg_auto1020_077922.mat in this example).
 
 The arcs are auxiliary guides for placing electrodes.
 [[https://github.com/fahsuanlin/labmanual/blob/master/images/eeg_1020_arc.png]]
