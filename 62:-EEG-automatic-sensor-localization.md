@@ -12,7 +12,7 @@ Four landmarks are needed: LPA, RPA, Nasion, Inion. These four landmarks can be 
 
 ## 2. Automatic determination of sensor locations on the scalp
 
-Given the four landmarks, sensors in [Modified Combinatorial Nomenclature](https://en.wikipedia.org/w/index.php?title=Modified_Combinatorial_Nomenclature&action=edit&redlink=1) (MCN) high-definition EEG can be marked automatically. [This script] defines 61 sensors over the scalp.
+Given the four landmarks, sensors in [Modified Combinatorial Nomenclature](https://en.wikipedia.org/w/index.php?title=Modified_Combinatorial_Nomenclature&action=edit&redlink=1) (MCN) high-definition EEG can be marked automatically. [[This script file](https://github.com/fahsuanlin/labmanual/blob/master/scripts/eeg_auto1020_072922.m)] defines 61 sensors over the scalp.
 
 In this script, a variable `sensor` with field named `coords` must be provided in the file (sensor_landmarks.mat in this example). The (x,y,z) coordinates of LPA, Nasion, RPA, and Inion are at the following:
 
