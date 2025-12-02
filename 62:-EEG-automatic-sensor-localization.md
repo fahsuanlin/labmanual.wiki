@@ -31,3 +31,6 @@ All 63 electrodes and 4 landmarks.
 
 The GUI for all 63 electrodes and 4 landmarks.
 [[https://github.com/fahsuanlin/labmanual/blob/master/images/eeg_1020_electrodes_gui.png]]
+
+
+
