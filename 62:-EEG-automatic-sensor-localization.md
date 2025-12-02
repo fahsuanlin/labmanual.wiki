@@ -4,10 +4,24 @@ Automatic determine the locations of EEG scalp sensors using 10-20 system using 
 Four landmarks are needed: LPA, RPA, Nasion, Inion. These four landmarks can be manually localized with the procedure below.
 
 
+
 ## 2. Automatic determination of sensor locations on the scalp
 
 Given the four landmarks, sensors in [Modified Combinatorial Nomenclature](https://en.wikipedia.org/w/index.php?title=Modified_Combinatorial_Nomenclature&action=edit&redlink=1) (MCN) high-definition EEG can be marked automatically. [This script] defines 61 sensors over the scalp.
 
+In this script, a variable `sensor` with field named `coords` must be provided in the file (sensor_landmarks.mat in this example). The (x,y,z) coordinates of LPA, Nasion, RPA, and Inion are at the following:
+
+  sensor.coords(1,:): coordinates for LPA
+  sensor.coords(2,:): coordinates for Nasion
+  sensor.coords(3,:): coordinates for RPA
+  sensor.coords(4,:): coordinates for Inion
+
+Successful localization will show the electrodes and arcs over the scalp in electrode localization.
+
+[[https://github.com/fahsuanlin/labmanual/blob/master/images/eeg_1020_arc.png]]
 
 
-[[https://github.com/fahsuanlin/labmanual/blob/master/images/sinica_meg_041019_erp_2D_annot.png]]
+[[https://github.com/fahsuanlin/labmanual/blob/master/images/eeg_1020_electrodes.png]]
+
+
+[[https://github.com/fahsuanlin/labmanual/blob/master/images/eeg_1020_electrodes_gui.png]]
