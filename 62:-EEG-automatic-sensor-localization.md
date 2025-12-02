@@ -3,6 +3,11 @@ Automatic determine the locations of EEG scalp sensors using 10-20 system using 
 ## 1. Determine the landmarks
 Four landmarks are needed: LPA, RPA, Nasion, Inion. These four landmarks can be manually localized with the procedure below.
 
+**NOTE:** etc_render_fsbrain can open an electrode/sensor localization GUI by pressing the <kbd>b</kbd> key.
+
+[[https://github.com/fahsuanlin/labmanual/blob/master/images/eeg_1020_LPANasion.png]]
+
+[[https://github.com/fahsuanlin/labmanual/blob/master/images/eeg_1020_RPAInion.png]]
 
 
 ## 2. Automatic determination of sensor locations on the scalp
@@ -18,10 +23,11 @@ In this script, a variable `sensor` with field named `coords` must be provided i
 
 Successful localization will show the electrodes and arcs over the scalp in electrode localization.
 
+The arcs are auxiliary guides for placing electrodes.
 [[https://github.com/fahsuanlin/labmanual/blob/master/images/eeg_1020_arc.png]]
 
-
+All 63 electrodes and 4 landmarks.
 [[https://github.com/fahsuanlin/labmanual/blob/master/images/eeg_1020_electrodes.png]]
 
-
+The GUI for all 63 electrodes and 4 landmarks.
 [[https://github.com/fahsuanlin/labmanual/blob/master/images/eeg_1020_electrodes_gui.png]]
