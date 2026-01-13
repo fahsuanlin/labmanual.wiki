@@ -38,7 +38,7 @@ My lab page in Sunnybrook is [here](https://sunnybrook.ca/research/content/?page
 
 ## EEG-MRI
 
-- [Measurement setup](https://github.com/fahsuanlin/labmanual/wiki/20.-EEG-setup)
+- [Measurement setup](https://github.com/fahsuanlin/labmanual/wiki/20.-EEG-measurement-setup)
 
 - [Data collection cheat sheet](https://github.com/fahsuanlin/labmanual/wiki/33.-EEG-fMRI-acquisition:-MRI-control)
   
