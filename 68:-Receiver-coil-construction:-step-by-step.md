@@ -43,6 +43,7 @@ Usually in a receiver coil array design, we want more about pre-amp decoupling t
 
 Once the matching circuit is done, connect the coil + matching circuit with cable + pre-amp. Power on the amplifier. The S21 of a decoupled double-probe in this case should show an 'M' shape with the dip of 'M' indicates the pre-amp decoupling.
 
+**NOTE:** We can also measure the S11 of cable + matching circuit + coil. Ideally this one should be 50 ohm (or the optimal source impedance recommended by the pre-amp). As we have prioritized in maximizing the pre-amp decoupling, the S11 won't be much close to the 50 ohm (a dip in the S11 measurement). A value of 5 dB is acceptable.
 
 ### 2.5 detuning circuit
 Coil detuning is required by a receiver coil. This is achieved by driving a pin diode to ground by the detuning current. The detuning circuit consists of a small resistor (~ 5 ohm), an inductor choke, a pin diode, and a detuning inductor. We used an 18 nH inductor as the detuning inductor in the 5-cm coil. 
