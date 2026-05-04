@@ -29,6 +29,15 @@ Choosing appropriate capacitors for the coil. Here a 'balanced' design: two iden
 
 Attach a short connector to the coil across one of the capacitor to measure the S11. This will be the input impedance of the coil. Note that due to transformation of a parallel circuit, the resistance of the coil can be larger than expected.
 
+### 2.4 matching circuit design
+
+Here is the tricky part. On one hand we want to have the input impedance at the matching cicruit + cable + pre-amp as large as possible. This is for maximizing the pre-amp decoupling. On the other hand we want to have the source impedance of the matching circuit + coil to match the optimal impedance for the best sensitivity (noise matching; typically 50 ohm). This is for minimizing the noise figure. Because we are assembling the matching network with passive elements, these two conditions can't be achieved at the same time.
+
+Usually in a receiver coil array design, we want more about pre-amp decoupling than maximizing the sensitivity. 
+
+
+
+
 
 
 
