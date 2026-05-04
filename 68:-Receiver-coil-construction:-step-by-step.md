@@ -25,6 +25,8 @@ This is also the step to understand the unloaded quality factor (Q).
 
 Choosing appropriate capacitors for the coil. Here a 'balanced' design: two identical coil with the ground in the middle is preferred. Previous measurement shows that a 5-cm diameter coil can use two 56 pF capacitors to resonance at 123 MHz. 
 
+The coil resonance can be measured by the S21 of a decoupled double-probe to show a nice peak.
+
 **NOTE:** Once you have tuned coil, this is a good time to measure the unloaded Q and loaded Q (with a phantom or moving your body under the coil). Practically this ratio around 3 and higher indicates a good coupling between the sample and the coil.
 
 ### 2.3 Coil input impedance
@@ -36,6 +38,26 @@ Attach a short connector to the coil across one of the capacitor to measure the 
 Here is the tricky part. On one hand we want to have the input impedance at the matching cicruit + cable + pre-amp as large as possible. This is for maximizing the pre-amp decoupling. On the other hand we want to have the source impedance of the matching circuit + coil to match the optimal impedance for the best sensitivity (noise matching; typically 50 ohm). This is for minimizing the noise figure. Because we are assembling the matching network with passive elements, these two conditions can't be achieved at the same time.
 
 Usually in a receiver coil array design, we want more about pre-amp decoupling than maximizing the sensitivity. 
+
+### 2.4 matching verification
+
+Once the matching circuit is done, connect the coil + matching circuit with cable + pre-amp. Power on the amplifier. The S21 of a decoupled double-probe in this case should show an 'M' shape with the dip of 'M' indicates the pre-amp decoupling.
+
+
+### 2.5 detuning circuit
+Coil detuning is required by a receiver coil. This is achieved by driving a pin diode to ground by the detuning current. The detuning circuit consists of a small resistor (~ 5 ohm), an inductor choke, a pin diode, and a detuning inductor. We used an 18 nH inductor as the detuning inductor in the 5-cm coil. 
+
+**NOTE:** The small resistor is important to ensure that two channels connected to the same pre-amp sharing the detuning current will be turned on.
+
+The S21 of a decoupled double-probe to show a nice dip when the detuning pin diode is turned on.
+
+
+
+
+
+
+
+
 
 
 
