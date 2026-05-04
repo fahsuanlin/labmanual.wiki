@@ -25,6 +25,8 @@ This is also the step to understand the unloaded quality factor (Q).
 
 Choosing appropriate capacitors for the coil. Here a 'balanced' design: two identical coil with the ground in the middle is preferred. Previous measurement shows that a 5-cm diameter coil can use two 56 pF capacitors to resonance at 123 MHz. 
 
+**NOTE:** Once you have tuned coil, this is a good time to measure the unloaded Q and loaded Q (with a phantom or moving your body under the coil). Practically this ratio around 3 and higher indicates a good coupling between the sample and the coil.
+
 ### 2.3 Coil input impedance
 
 Attach a short connector to the coil across one of the capacitor to measure the S11. This will be the input impedance of the coil. Note that due to transformation of a parallel circuit, the resistance of the coil can be larger than expected.
