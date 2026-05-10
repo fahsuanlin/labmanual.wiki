@@ -52,6 +52,9 @@ Coil detuning is required by a receiver coil. This is achieved by driving a pin 
 
 The S21 of a decoupled double-probe to show a nice dip when the detuning pin diode is turned on.
 
+### 2.6 source impedance
+The pre-amp is designed to achieve the minimal noise for MRI signal reception. A source impedance, the impedance at the pre-amp vs. load boudary looking into the load, is suggested for the best performance. In a receiver coil array, we typically focus on maximizing the pre-amp decoupling, rather than noise minimization, in designing the matching circuit. However, once the matching circuit is chosen, it will be good to understand what the source impedance is. This can be measured empirically by taking S11 of the coil + matching-circuit + cable.
+
 
 
 
