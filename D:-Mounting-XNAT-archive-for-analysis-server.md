@@ -1,4 +1,4 @@
-# Mounting XNAT Archive for Analysis Server
+# Mounting XNAT archive for analysis server
 
 **Objective:** Establish a direct connection between the XNAT storage server (`larmor`) and the analysis server (`lin2`) to facilitate the efficient processing of the 10 TB neuroimaging dataset without duplicating files.
 
