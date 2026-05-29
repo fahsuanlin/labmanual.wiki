@@ -104,3 +104,74 @@ Add this exact line to the very bottom:
 #10.85.63.95:/data/xnat/archive    /mnt/xnat    nfs    ro,defaults    0 0
 10.85.63.95:/data/xnat/archive    /mnt/xnat    nfs    ro,nfsvers=3,defaults    0 0
 ```
+
+## After server reboot
+
+### Scenario A: The Analysis Server (lin2) Reboots
+
+When lin2 turns back on, it reads the local fstab file and attempts to mount the XNAT drive automatically in the background.
+
+**Step 1: Verify the connection**
+
+Log into lin2 and check if the dataset is available:
+
+```bash
+ls /mnt/xnat/7t_av
+```
+
+**Step 2: Force manual mount (if Step 1 fails)**
+
+If the directory is empty or returns "Not mounted," the network interface likely took too long to turn on during boot, causing the auto-mount to timeout. Force it to read the fstab file again:
+
+```bash
+sudo mount /mnt/xnat
+```
+---
+
+### Scenario B: The XNAT Server (larmor) Reboots
+
+When larmor restarts, it automatically spins up the NFS services and broadcasts the archive. However, if lin2 remained online during this time, lin2's active connection will turn into a "Stale File Handle," freezing the terminal when accessing /mnt/xnat/.
+
+**Step 1: Force unmount the dead connection on lin2**
+
+Because lin2 is still waiting for a response from the previous session, you must use the "lazy" unmount flag (-l) to forcefully drop it:
+
+```bash
+sudo umount -l /mnt/xnat
+```
+**Step 2: Remount the drive on lin2**
+
+```bash
+sudo mount /mnt/xnat
+```
+
+**Step 3: Troubleshooting Services on larmor**
+
+If Step 2 returns "Access Denied" or "Connection Refused", larmor failed to auto-start its NFS services after the reboot. Log into larmor and manually start them:
+
+```bash
+sudo systemctl start rpcbind nfs-kernel-server
+sudo exportfs -arv
+```
+After executing this, repeat Step 2 on lin2.
+
+---
+
+**Important Maintenance Note: New Patient Scans**
+
+We previously opened universal read access (chmod -R a+rX) to bypass the local CentOS ID cache for the user account. 
+
+When new patient scans are acquired and pushed to XNAT in the future, the XNAT software will create new folders applying strict default permissions. If users report that old data is accessible but a newly acquired scan throws a Permission Denied error, the universal read permissions must be reapplied to the archive.
+
+The Fix: Log into the XNAT server (larmor) and run:
+
+```bash
+sudo chmod -R a+rX /data/xnat/archive
+```
+
+This will instantly unlock the newly added patient folders for the analysis server. No unmounting or remounting is required.
+
+
+
+
+
