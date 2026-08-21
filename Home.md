@@ -78,6 +78,7 @@ Some pages are from [fhlin_toolbox repo](https://github.com/fahsuanlin/fhlin_too
 
 - [Electric field modeling with interactive TMS coil placement](https://github.com/fahsuanlin/labmanual/wiki/47.-TMS-E%E2%80%90field-modeling-with-interactive-TMS-coil-placement)
 
+- [Optimize the TMS coil placement via targeted functional network stimulation (TANS)](https://github.com/fahsuanlin/labmanual/wiki/69.-TMS-by-targeted-functional-network-stimulation-(TANS))
 
 ## Bruker 7T animal MRI
 
